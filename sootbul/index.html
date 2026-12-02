@@ -112,6 +112,7 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
 @media (prefers-reduced-motion: reduce){.v8-float,.v8-holo{animation:none!important}}
 @media (max-width:759px){.hdr-row{padding:8px 16px!important;flex-wrap:nowrap!important}.hdr-logo{flex-basis:36px!important;width:36px!important;height:36px!important}.hdr-logo svg{width:32px;height:36px}.hdr-title{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdr-cta{min-height:40px!important;padding:0 14px!important;font-size:15px!important;white-space:nowrap}.hdr-nav{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;padding:0 8px 6px!important;scrollbar-width:none}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{min-height:36px!important;font-size:14px!important;padding:0 8px!important;flex:0 0 auto!important}}
 @media (max-width:759px){.fx-autotrack{gap:16px!important}.fx-autotrack>div{flex:0 0 100%!important;width:100%!important;align-items:center}.fx-autotrack>div>div:first-child{align-self:stretch}}
+.kf9{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}.kf9.kf9-on{opacity:1;transform:none;pointer-events:auto}@media (max-width:759px){.kf9{right:16px!important;bottom:16px!important;width:56px;padding:0!important;justify-content:center}.kf9-t{display:none}}@media (prefers-reduced-motion: reduce){.kf9{transition:none}}
 </style>
 </head>
 <body>
@@ -728,6 +729,9 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
 <span class="fx-dot" aria-hidden="true"></span>
 <img class="fx-rev" src="/sootbul/assets/bulgogi.jpg" alt="" aria-hidden="true">
 
+<!-- 카카오톡 채널 상담: 스크롤해도 오른쪽 아래에 따라오는 버튼 -->
+<a id="kakaoFloat" class="kf9" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담하기" style="position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 22px 0 16px; border-radius: 999px; background: #FEE500; color: #191919; text-decoration: none; font-family: 'Noto Sans KR', system-ui, sans-serif; font-size: 17px; font-weight: 800; box-shadow: 0 10px 28px rgba(17,17,17,0.28)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#191919"></path></svg><span class="kf9-t">카카오톡 상담</span></a>
+
 <!-- 무료 체험 신청 팝업 -->
 <div id="trialModal" hidden>
 <div style="position: fixed; inset: 0; z-index: 100; background: rgba(17,17,17,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
@@ -876,6 +880,12 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
   }
 
   renderFlow();
+  /* 카카오톡 상담 버튼: 첫 화면을 지나 내려가면 나타나서 계속 따라와요 */
+  (function kakaoFloat() {
+    var k = document.getElementById('kakaoFloat'); if (!k) return;
+    var upd = function () { k.classList.toggle('kf9-on', window.scrollY > 400); };
+    upd(); window.addEventListener('scroll', upd, { passive: true });
+  })();
   /* 카카오톡 화면 4장: 휴대폰에서는 화면 폭에 맞춰 줄여서 잘리지 않게 */
   (function fitPhones() {
     var at = document.querySelector('.fx-autotrack'); if (!at) return;
