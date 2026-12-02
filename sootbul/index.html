@@ -111,6 +111,7 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
 @media (max-width:759px){.v8-float{transform:scale(.8)}}
 @media (prefers-reduced-motion: reduce){.v8-float,.v8-holo{animation:none!important}}
 @media (max-width:759px){.hdr-row{padding:8px 16px!important;flex-wrap:nowrap!important}.hdr-logo{flex-basis:36px!important;width:36px!important;height:36px!important}.hdr-logo svg{width:32px;height:36px}.hdr-title{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdr-cta{min-height:40px!important;padding:0 14px!important;font-size:15px!important;white-space:nowrap}.hdr-nav{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;padding:0 8px 6px!important;scrollbar-width:none}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{min-height:36px!important;font-size:14px!important;padding:0 8px!important;flex:0 0 auto!important}}
+@media (max-width:759px){.fx-autotrack{gap:16px!important}.fx-autotrack>div{flex:0 0 100%!important;width:100%!important;align-items:center}.fx-autotrack>div>div:first-child{align-self:stretch}}
 </style>
 </head>
 <body>
@@ -875,6 +876,15 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
   }
 
   renderFlow();
+  /* 카카오톡 화면 4장: 휴대폰에서는 화면 폭에 맞춰 줄여서 잘리지 않게 */
+  (function fitPhones() {
+    var at = document.querySelector('.fx-autotrack'); if (!at) return;
+    var fit = function () {
+      var z = window.innerWidth < 760 ? Math.min(1, (at.clientWidth - 8) / 360) : 1;
+      Array.prototype.forEach.call(at.children, function (c) { var ph = c.children[1]; if (ph) ph.style.zoom = z < 1 ? z.toFixed(3) : ''; });
+    };
+    fit(); window.addEventListener('resize', fit);
+  })();
   setTimeout(function () { try { fxInit(); } catch (err) {} }, 80);
 
   function fxInit() {
@@ -1035,28 +1045,35 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
     layout();
     const lt = setTimeout(layout, 900); offs.push(() => clearTimeout(lt));
 
-    /* 카카오톡 화면 4장: 자동으로 옆으로 넘김 (마우스를 올리거나 누르면 잠시 멈춤) */
-    const at = root.querySelector('.fx-autotrack');
+    /* 카카오톡 화면 4장: 자동으로 옆으로 넘김 (한 장당 6초, 손대면 잠시 멈춤)
+       이 영역은 .fx-root 밖에 있어서 document에서 찾아요. */
+    const at = document.querySelector('.fx-autotrack');
     if (at) {
-      let paused = false, idx = 0, seen = false;
-      const pause = () => { paused = true; }, resume = () => { paused = false; };
-      on(at, 'mouseenter', pause); on(at, 'mouseleave', resume);
-      on(at, 'focusin', pause); on(at, 'focusout', resume);
-      on(at, 'touchstart', pause, { passive: true }); on(at, 'touchend', () => setTimeout(resume, 4000), { passive: true });
-      const vio = new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; }), { threshold: 0.4 });
+      const items = Array.from(at.children);
+      /* 휴대폰: 한 화면에 한 장씩, 화면 폭에 맞춰 줄여서 잘리지 않게 */
+      /* 휴대폰 화면 폭 맞춤은 fitPhones()에서 따로 해요 (움직임 줄이기 설정에서도 적용) */
+      let paused = false, seen = false, last = Date.now(), resumeT = 0;
+      const pause = () => { paused = true; clearTimeout(resumeT); };
+      const resumeLater = (ms) => { clearTimeout(resumeT); resumeT = setTimeout(() => { paused = false; last = Date.now(); }, ms); };
+      on(at, 'mouseenter', pause); on(at, 'mouseleave', () => resumeLater(1500));
+      on(at, 'focusin', pause); on(at, 'focusout', () => resumeLater(1500));
+      on(at, 'touchstart', pause, { passive: true }); on(at, 'touchend', () => resumeLater(8000), { passive: true });
+      const vio = new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen) last = Date.now(); }), { threshold: 0.3 });
       vio.observe(at); offs.push(() => vio.disconnect());
+      const STEP = 6000;
       const iv2 = setInterval(() => {
-        if (paused || !seen || at.scrollWidth <= at.clientWidth + 4) return;
-        const items = Array.from(at.children);
+        if (paused || !seen || document.hidden || at.scrollWidth <= at.clientWidth + 4) return;
+        if (Date.now() - last < STEP) return;
+        last = Date.now();
         const max = at.scrollWidth - at.clientWidth;
-        if (at.scrollLeft >= max - 4) idx = 0;
-        else {
-          idx = items.findIndex((c) => c.offsetLeft - items[0].offsetLeft > at.scrollLeft + 8);
-          if (idx < 0) idx = 0;
+        const base = items[0].offsetLeft;
+        let target = 0;
+        if (at.scrollLeft < max - 4) {
+          const nx = items.find((c) => c.offsetLeft - base > at.scrollLeft + 8);
+          target = nx ? Math.min(max, nx.offsetLeft - base) : 0;
         }
-        const target = idx === 0 ? 0 : Math.min(max, items[idx].offsetLeft - items[0].offsetLeft);
         at.scrollTo({ left: target, behavior: 'smooth' });
-      }, 2800);
+      }, 500);
       offs.push(() => clearInterval(iv2));
     }
 
