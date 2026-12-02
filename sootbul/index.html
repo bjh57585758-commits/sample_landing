@@ -746,8 +746,9 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-area" style="font-size: 16px; font-weight: 700">가게 지역</label><select id="f-area" style="min-height: 48px; padding: 0 14px; border: 1px solid #E4E4DF; border-radius: 12px; font-family: inherit; font-size: 18px; color: #111111; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>김해 장유</option><option>김해 내외동</option><option>김해 그 외 지역</option><option>김해 밖</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-time" style="font-size: 16px; font-weight: 700">연락받기 편한 시간</label><select id="f-time" style="min-height: 48px; padding: 0 14px; border: 1px solid #E4E4DF; border-radius: 12px; font-family: inherit; font-size: 18px; color: #111111; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>오전 10~11시 (장사 전)</option><option>오후 3~5시 (브레이크 타임)</option><option>밤 10시 이후 (마감 후)</option></select></div>
 <div style="display: flex; gap: 10px; align-items: flex-start"><input id="f-agree" type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 22px"><label for="f-agree" style="font-size: 15px; line-height: 1.6; color: #555555">상담 연락을 위한 개인정보(가게 이름, 성함, 휴대폰 번호) 수집·이용에 동의해요. 보관 기간: 상담 종료 후 1년</label></div>
-<p style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #F5F5F3; font-size: 15px; line-height: 1.6; color: #555555">온라인 접수는 곧 열려요. 지금은 정보를 보내거나 저장하지 않아요.</p>
-<button type="button" data-act="submitTrial" disabled aria-disabled="true" style="opacity: 0.55; cursor: not-allowed; min-height: 56px; border-radius: 999px; border: 0; background: #D4FF3A; color: #111111; font-family: inherit; font-size: 20px; font-weight: 800; cursor: pointer">온라인 접수 준비 중</button>
+<p id="leadMsg" role="alert" hidden style="margin: 0; padding: 10px 14px; border-radius: 12px; background: #FDECEC; color: #9B1C1C; font-size: 15px; line-height: 1.6"></p>
+<input id="f-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); opacity: 0">
+<button type="button" data-act="submitTrial" style="min-height: 56px; border-radius: 999px; border: 0; background: #D4FF3A; color: #111111; font-family: inherit; font-size: 20px; font-weight: 800; cursor: pointer"><span data-bind="submitLabel">무료 체험 신청하기</span></button>
 </div>
 </div>
 <div id="trialDone" hidden>
@@ -809,8 +810,11 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
 
   var modal = document.getElementById('trialModal');
   var lastFocus = null;
-  function openModal(mode) {
-    var consult = mode === 'consult';
+  function openModal(m) {
+    mode = m;
+    var consult = m === 'consult';
+    document.querySelectorAll('[data-bind=submitLabel]').forEach(function (e) { e.textContent = consult ? '상담 신청하기' : '무료 체험 신청하기'; });
+    showMsg('');
     document.querySelectorAll('[data-bind=modalBadge]').forEach(function (e) { e.textContent = consult ? '무료 상담' : '첫 달 무료'; });
     document.querySelectorAll('[data-bind=modalTitle]').forEach(function (e) { e.textContent = consult ? '먼저 상담만 받아 볼게요' : '한 달 무료 체험 신청'; });
     document.getElementById('trialForm').hidden = false;
@@ -834,9 +838,39 @@ mark.fx-hl{color:inherit;padding:0 3px;border-radius:4px;background:linear-gradi
       case 'closeTrial': closeModal(); break;
       case 'flowPrev': goFlow(st.flowIdx - 1); break;
       case 'flowNext': goFlow(st.flowIdx + 1); break;
-      case 'submitTrial': break; // 온라인 접수 연결 전: 아무 정보도 보내거나 저장하지 않음
+      case 'submitTrial': submitLead(a); break;
     }
   });
+
+  var SB_URL = 'https://mwgbiuvixnqzeriqliin.supabase.co/rest/v1/leads';
+  var SB_KEY = 'sb_publishable_VIbsbNoPSKdOn7BgbVAm5w_lcgjdzFq'; // 공개용 키: 신청서 넣기만 가능, 읽기 불가 (RLS)
+  var mode = 'trial', sending = false;
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function showMsg(t) { var m = document.getElementById('leadMsg'); m.textContent = t; m.hidden = !t; }
+  function submitLead(btn) {
+    if (sending) return;
+    var store = val('f-store'), name = val('f-name'), tel = val('f-tel').replace(/[^0-9]/g, '');
+    if (!store) return showMsg('가게 이름을 적어 주세요.');
+    if (!name) return showMsg('성함을 적어 주세요.');
+    if (!/^01[016789][0-9]{7,8}$/.test(tel)) return showMsg('휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678');
+    if (!document.getElementById('f-agree').checked) return showMsg('개인정보 수집·이용에 동의해 주셔야 연락드릴 수 있어요.');
+    if (val('f-hp')) return; // 자동 등록 방지
+    tel = tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    sending = true; showMsg(''); btn.style.opacity = '0.6';
+    fetch(SB_URL, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ mode: mode, store_name: store, owner_name: name, phone: tel, area: val('f-area'), contact_time: val('f-time'), agreed: true })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('trialForm').hidden = true;
+      document.getElementById('trialDone').hidden = false;
+      ['f-store', 'f-name', 'f-tel'].forEach(function (id) { document.getElementById(id).value = ''; });
+      document.getElementById('f-agree').checked = false;
+    }).catch(function () {
+      showMsg('지금 신청이 전송되지 않았어요. 잠시 뒤 다시 눌러 주세요.');
+    }).then(function () { sending = false; btn.style.opacity = ''; });
+  }
 
   renderFlow();
   setTimeout(function () { try { fxInit(); } catch (err) {} }, 80);
