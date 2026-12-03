@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숯불이 · 고깃집 온라인 홍보 매니저</title>
+<meta name="description" content="사진 한 장만 보내 주세요. 네이버 플레이스·당근 소식, 숏폼, 리뷰 답글까지 숯불이가 매달 대신 올려 드려요.">
+<meta name="theme-color" content="#14110F">
+<meta property="og:title" content="숯불이 · 고깃집 온라인 홍보 매니저">
+<meta property="og:description" content="사진만 보내면 네이버 플레이스·당근·숏폼·리뷰 답글을 숯불이가 챙겨요. 첫 달 무료.">
+<meta property="og:image" content="/sootbul/assets/hanwoo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14110F; --ink2:#1D1916; --ink3:#27211D;
+  --cream:#F3ECE0; --ivory:#FAF6EF; --paper:#FFFDF9;
+  --walnut:#6E4B30; --walnut2:#9A7452;
+  --ember:#FF6A1A; --ember2:#FF8A45;
+  --text:#1A1613; --muted:#7D7268; --mutedD:#A89D92;
+  --lineD:rgba(255,255,255,.12); --lineL:rgba(20,17,15,.12);
+  --serif:'Noto Serif KR',serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--ivory);color:var(--text);font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+em{font-style:normal;color:var(--ember)}
+.num{font-size:inherit!important;color:inherit!important;font-weight:inherit;letter-spacing:inherit}
+
+/* top bar + header */
+.topbar{background:var(--ember);color:#fff;font-size:13px;font-weight:500;text-align:center;padding:8px 16px}
+.topbar b{font-weight:900}
+.topbar a{margin-left:10px;padding:2px 10px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-weight:700;white-space:nowrap}
+header{position:sticky;top:0;z-index:50;background:rgba(20,17,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--lineD);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:-.02em;flex-shrink:0}
+.logo svg{width:26px;height:26px}
+.logo small{font-size:11px;font-weight:500;color:var(--mutedD);letter-spacing:.12em}
+nav{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--mutedD)}
+nav a:hover{color:#fff}
+.hbtn{background:var(--ember);color:#fff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;white-space:nowrap}
+@media (max-width:980px){nav{display:none}.hbtn{margin-left:auto}}
+
+/* common section */
+section{padding:120px 0;position:relative}
+.dark{background:var(--ink);color:var(--cream)}
+.dark2{background:var(--ink2);color:var(--cream)}
+.cream{background:var(--cream)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--ember);text-transform:uppercase;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h2{font-size:clamp(28px,4.4vw,46px);line-height:1.28;font-weight:900;letter-spacing:-.035em}
+h2 .s{font-family:var(--serif)}
+.lead{margin-top:18px;font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:640px}
+.dark .lead,.dark2 .lead{color:var(--mutedD)}
+.head{margin-bottom:56px}
+.head.c{text-align:center}.head.c .lead{margin-left:auto;margin-right:auto}
+.note{margin-top:26px;font-size:13px;color:var(--muted)}
+.dark .note,.dark2 .note{color:#7A7068}
+.divider{display:flex;justify-content:center;padding:0;margin:-1px 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* hero */
+.hero{min-height:calc(100vh - 100px);min-height:calc(100svh - 100px);display:flex;align-items:center;padding:100px 0 90px;background:var(--ink);color:var(--cream);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(/sootbul/assets/hanwoo.jpg) center/cover;filter:blur(2px) saturate(1.1);transform:scale(1.06)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,15,.96) 0%,rgba(20,17,15,.82) 48%,rgba(20,17,15,.55) 100%),linear-gradient(0deg,rgba(20,17,15,1) 0%,rgba(20,17,15,0) 40%)}
+.hero .wrap{position:relative;width:100%}
+.badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--lineD);border-radius:999px;background:rgba(255,255,255,.05);font-size:14px;margin-bottom:28px}
+.badge b{background:var(--ember);color:#fff;font-size:12px;font-weight:900;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.badge span strong{color:var(--ember2)}
+.hero h1{font-size:clamp(36px,6.4vw,76px);line-height:1.18;font-weight:900;letter-spacing:-.045em;max-width:900px}
+.hero h1 .s{font-family:var(--serif);color:var(--ember)}
+.hero p.sub{margin-top:24px;font-size:clamp(16px,1.8vw,20px);color:#CFC5B9;max-width:620px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--ember);color:#fff}
+.btn.p:hover{background:#ff7a30}
+.btn.g{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn.k{background:#FEE500;color:#191600}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;max-width:820px;border-top:1px solid var(--lineD)}
+.hstats div{padding:22px 18px 0 0}
+.hstats div+div{padding-left:22px;border-left:1px solid var(--lineD)}
+.hstats strong{display:block;font-size:clamp(28px,3.6vw,42px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.15}
+.hstats strong small{font-size:.5em;font-weight:700;margin-left:2px}
+.hstats span{font-size:13px;color:var(--mutedD)}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#8C8177;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{width:1px;height:36px;background:linear-gradient(var(--ember),transparent);animation:sc 1.8s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:640px){.hstats{grid-template-columns:1fr}.hstats div+div{padding-left:0;border-left:0;border-top:1px solid var(--lineD);padding-top:16px;margin-top:16px}.hstats div{padding-top:16px}.scroll{display:none}}
+
+/* proof */
+.proof{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:stretch}
+.proof>*{min-width:0}
+.pstats{display:grid;gap:14px}
+.pstat{background:var(--ink2);border:1px solid var(--lineD);border-radius:20px;padding:26px 28px}
+.pstat span{font-size:14px;color:var(--mutedD)}
+.pstat strong{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.2;margin-top:4px}
+.pstat strong small{font-size:20px;margin-left:4px}
+.pstat.hl{background:var(--ember);border-color:var(--ember)}
+.pstat.hl span{color:rgba(255,255,255,.85)}
+.chart{background:var(--ink2);border:1px solid var(--lineD);border-radius:20px;padding:28px 28px 22px;display:flex;flex-direction:column}
+.chart h3{font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chart h3 em{font-size:14px;font-weight:700;background:rgba(255,106,26,.14);padding:4px 12px;border-radius:999px}
+.plot{flex:1;display:grid;grid-template-columns:48px 1fr;gap:10px;margin-top:24px;min-height:300px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#7A7068;text-align:right;padding-bottom:30px}
+.bars{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end;padding-bottom:30px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(255,255,255,.07) calc(25% - 1px),rgba(255,255,255,.07) 25%)}
+.bar{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar i{display:block;width:100%;max-width:92px;border-radius:12px 12px 4px 4px;background:#4A3F37;height:0;transition:height 1.3s cubic-bezier(.2,.8,.2,1)}
+.bar.e i{background:linear-gradient(180deg,var(--ember2),var(--ember))}
+.bar b{font-size:15px;font-weight:900;margin-bottom:8px;color:#fff;white-space:nowrap}
+.bar small{position:absolute;bottom:-28px;font-size:13px;color:var(--mutedD);white-space:nowrap}
+@media (max-width:860px){.proof{grid-template-columns:1fr}.pstats{grid-template-columns:repeat(3,1fr)}.pstat{padding:18px}.pstat strong{font-size:28px}.pstat strong small{font-size:14px}}
+@media (max-width:560px){.pstats{grid-template-columns:1fr}.bars{gap:12px}.bar b{font-size:13px}}
+
+/* issues */
+.issues{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.issue{background:var(--paper);border:1px solid var(--lineL);border-radius:20px;padding:28px 26px 30px}
+.issue .no{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--walnut2)}
+.issue h3{margin-top:14px;font-size:19px;line-height:1.45;font-weight:900;letter-spacing:-.02em}
+.issue p{margin-top:10px;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.issues{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.issues{grid-template-columns:1fr}}
+
+/* answer */
+.answers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--lineD)}
+.ans{padding:40px 30px 10px 0}
+.ans+.ans{padding-left:30px;border-left:1px solid var(--lineD)}
+.ans .k{font-size:13px;letter-spacing:.2em;color:var(--mutedD)}
+.ans .q{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px;color:#8C8177;text-decoration:line-through;text-decoration-color:rgba(255,106,26,.6)}
+.ans h3{margin-top:10px;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.4;color:#fff}
+.ans p{margin-top:12px;color:var(--mutedD);font-size:15px}
+@media (max-width:860px){.answers{grid-template-columns:1fr}.ans,.ans+.ans{padding:28px 0;border-left:0;border-bottom:1px solid var(--lineD)}}
+
+/* edges */
+.edges{display:grid;gap:22px}
+.edge{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--lineL);border-radius:28px;overflow:hidden;min-height:400px}
+.edge:nth-child(even) .eimg{order:2}
+.eimg{position:relative;background:var(--ink) center/cover;min-height:280px}
+.eimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,15,.35),transparent 50%)}
+.etxt{padding:48px 48px 44px;display:flex;flex-direction:column;justify-content:center}
+.hanja{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-weight:900}
+.hanja b{font-size:56px;line-height:1;color:var(--ember)}
+.hanja span{font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--walnut2)}
+.etxt h3{margin-top:20px;font-size:clamp(22px,2.6vw,30px);line-height:1.38;font-weight:900;letter-spacing:-.03em}
+.etxt p{margin-top:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--cream);color:var(--walnut)}
+.chips span.on{background:var(--ink);color:#fff}
+@media (max-width:820px){.edge{grid-template-columns:1fr}.edge:nth-child(even) .eimg{order:0}.etxt{padding:30px 24px 32px}.hanja b{font-size:44px}}
+
+/* work cards */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--ink2);border:1px solid var(--lineD);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.work:hover{transform:translateY(-4px)}
+.wimg{position:relative;aspect-ratio:4/3;background:#2A231F center/cover}
+.wimg .tag{letter-spacing:0;position:absolute;left:14px;top:14px;font-size:12px;font-weight:900;padding:5px 10px;border-radius:8px;color:#fff}
+.wimg .ex{position:absolute;right:14px;top:14px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:#ddd}
+.wimg.txt{display:flex;align-items:center;justify-content:center;font-size:30px;color:#FFD166;letter-spacing:.1em;background:radial-gradient(circle at 50% 40%,#3A2E27,#1D1916)}
+.wbody{padding:20px 22px 24px}
+.wbody small{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mutedD)}
+.wbody h3{margin-top:6px;font-size:18px;font-weight:900;line-height:1.45;color:#fff}
+.wbody p{margin-top:8px;font-size:14px;color:var(--mutedD)}
+@media (max-width:900px){.works{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.works{grid-template-columns:1fr}}
+
+/* channels */
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ch{background:var(--paper);border:1px solid var(--lineL);border-radius:24px;padding:34px 30px;position:relative;overflow:hidden}
+.ch .n{font-family:var(--serif);font-size:64px;font-weight:900;line-height:1;color:var(--cream);position:absolute;right:22px;top:16px}
+.ch .dot{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px}
+.ch h3{margin-top:22px;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.ch .who{margin-top:4px;font-size:14px;font-weight:700;color:var(--walnut2)}
+.ch p{margin-top:12px;color:var(--muted);font-size:15px}
+.flowline{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+.flowline b{color:var(--text)}
+@media (max-width:860px){.chs{grid-template-columns:1fr}}
+
+/* package */
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.ring{position:relative;width:min(380px,100%);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .c small{font-size:14px;color:var(--mutedD)}
+.ring .c strong{font-size:56px;font-weight:900;line-height:1.1;color:#fff;letter-spacing:-.03em}
+.ring .c span{font-size:14px;color:var(--mutedD)}
+.ring circle.seg{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.plist{display:grid;gap:12px}
+.pi{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;padding:20px 22px;border:1px solid var(--lineD);border-radius:16px;background:var(--ink2)}
+.pi i{width:12px;height:12px;border-radius:4px}
+.pi h4{font-size:17px;font-weight:700;color:#fff}
+.pi p{font-size:13px;color:var(--mutedD);margin-top:2px}
+.pi strong{font-size:24px;font-weight:900;color:#fff;white-space:nowrap}
+.pi strong small{font-size:13px;color:var(--mutedD);margin-left:2px}
+@media (max-width:860px){.pack{grid-template-columns:1fr}}
+
+/* system */
+.steps3{display:grid;gap:14px}
+.st3{display:grid;grid-template-columns:160px 1fr 1fr;border:1px solid var(--lineL);border-radius:22px;overflow:hidden;background:var(--paper)}
+.st3>div{padding:26px 26px}
+.st3 .when{background:var(--ink);color:#fff}
+.st3 .when b{display:block;font-family:var(--serif);font-size:30px;color:var(--ember);line-height:1}
+.st3 .when strong{display:block;margin-top:12px;font-size:17px}
+.st3 .when span{font-size:13px;color:var(--mutedD)}
+.st3 h4{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--walnut2);margin-bottom:8px}
+.st3 .me h5{font-size:18px;font-weight:900;line-height:1.45}
+.st3 ul{list-style:none;margin-top:8px}
+.st3 li{position:relative;padding-left:14px;font-size:14px;color:var(--muted);margin-top:4px}
+.st3 li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--ember)}
+.st3 .us{background:var(--cream)}
+.st3 .us p{font-size:15px;color:#4E443C}
+@media (max-width:860px){.st3{grid-template-columns:1fr}}
+.support{margin-top:56px;background:var(--ink);color:var(--cream);border-radius:28px;padding:44px 40px}
+.support h3{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.support h3 em{font-family:var(--serif)}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.sgrid div{border:1px solid var(--lineD);border-radius:16px;padding:18px 16px;background:rgba(255,255,255,.03)}
+.sgrid b{font-size:12px;color:var(--ember);letter-spacing:.1em}
+.sgrid p{margin-top:6px;font-size:15px;font-weight:700;line-height:1.45}
+@media (max-width:980px){.sgrid{grid-template-columns:repeat(2,1fr)}.support{padding:32px 22px}}
+
+/* case */
+.case{display:grid;grid-template-columns:1.05fr 1fr;border-radius:28px;overflow:hidden;background:var(--ink2);border:1px solid var(--lineD)}
+.cimg{background:url(/sootbul/assets/bulgogi.jpg) center/cover;min-height:340px;position:relative}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,rgba(29,25,22,.9))}
+.cimg span{position:absolute;left:20px;top:20px;z-index:1;background:var(--ember);color:#fff;font-size:12px;font-weight:900;letter-spacing:.14em;padding:6px 12px;border-radius:8px}
+.cbody{padding:40px 40px 36px}
+.cbody small{font-size:13px;color:var(--mutedD)}
+.cbody h3{margin-top:6px;font-size:28px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.cbody .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cbody .tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--lineD);color:var(--mutedD)}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.mrow div{border-radius:14px;background:rgba(255,255,255,.04);padding:16px 14px;border:1px solid var(--lineD)}
+.mrow div.top{background:rgba(255,106,26,.14);border-color:rgba(255,106,26,.5)}
+.mrow small{font-size:12px;color:var(--mutedD)}
+.mrow strong{display:block;font-size:24px;font-weight:900;color:#fff;margin-top:2px}
+.mrow strong small{font-size:12px}
+.callout{margin-top:22px;font-size:18px;font-weight:900;color:#fff}
+.callout em{font-size:26px}
+.fit{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fit div{border:1px solid var(--lineD);border-radius:18px;padding:22px 22px;color:var(--cream)}
+.fit b{font-size:12px;letter-spacing:.16em;color:var(--ember)}
+.fit p{margin-top:6px;font-weight:700;font-size:16px}
+@media (max-width:860px){.case{grid-template-columns:1fr}.cimg::after{background:linear-gradient(0deg,rgba(29,25,22,.9),transparent 60%)}.cbody{padding:28px 22px}.fit{grid-template-columns:1fr}}
+
+/* cost */
+.tiers{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+.tier{border-radius:26px;padding:34px 32px;background:var(--paper);border:1px solid var(--lineL)}
+.tier.free{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tier .tk{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--ember)}
+.tier .tk span{font-size:12px;letter-spacing:0;padding:4px 10px;border-radius:999px;background:rgba(255,106,26,.15)}
+.tier h3{margin-top:12px;font-size:24px;font-weight:900;letter-spacing:-.02em}
+.zero{display:grid;gap:10px;margin-top:22px}
+.zero div{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--lineD)}
+.zero div b{font-size:17px}
+.zero div small{color:#7A7068;font-size:13px;margin-right:10px}
+.zero div strong{color:var(--ember);font-weight:900;font-size:18px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.plan div{border-radius:18px;padding:20px 18px;border:1px solid var(--lineL);background:var(--ivory)}
+.plan div.go{background:var(--ember);border-color:var(--ember);color:#fff}
+.plan small{font-size:13px;font-weight:700;opacity:.8}
+.plan s{display:block;margin-top:10px;font-size:13px;opacity:.6}
+.plan strong{display:block;font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.plan span{font-size:12px;opacity:.8}
+.tier .tn{margin-top:18px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+@media (max-width:560px){.plan{grid-template-columns:1fr}.tier{padding:28px 20px}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:p}
+.pr{position:relative;border-top:2px solid var(--lineD);padding:22px 8px 0 0}
+.pr::before{counter-increment:p;content:"STEP " counter(p,decimal-leading-zero);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ember)}
+.pr::after{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(255,106,26,.18)}
+.pr h4{margin-top:8px;font-size:18px;font-weight:900;color:#fff}
+.pr p{margin-top:6px;font-size:14px;color:var(--mutedD)}
+@media (max-width:860px){.proc{grid-template-columns:1fr 1fr;row-gap:30px}}
+@media (max-width:480px){.proc{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--lineL)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:24px 4px;font-size:18px;font-weight:700;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--ember);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 4px 24px;color:var(--muted)}
+.faq summary b{color:var(--ember);margin-right:10px}
+
+/* cta band */
+.band{padding:100px 0;background:var(--ember);color:#fff;text-align:center;overflow:hidden}
+.band h2{font-size:clamp(30px,5vw,56px)}
+.band h2 .s{font-family:var(--serif)}
+.band p{margin-top:16px;font-size:18px;opacity:.9}
+.band .ctas{justify-content:center}
+.band .btn.p{background:var(--ink)}
+.band .btn.g{border-color:rgba(255,255,255,.7)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--cream);overflow:hidden}
+.contact .bg{position:absolute;inset:0;background:url(/sootbul/assets/lunch.jpg) center/cover;opacity:.18;filter:blur(3px)}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact h2{color:#fff}
+.cinfo{margin-top:30px;display:grid;gap:10px}
+.cinfo div{display:flex;gap:14px;align-items:center;font-size:15px;color:#CFC5B9}
+.cinfo b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(255,106,26,.18);color:var(--ember);font-size:13px}
+.form{background:var(--paper);color:var(--text);border-radius:26px;padding:34px 32px}
+.form h3{font-size:22px;font-weight:900}
+.form .fs{font-size:14px;color:var(--muted);margin-top:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:20px;background:var(--cream);padding:5px;border-radius:14px}
+.seg button{height:44px;border-radius:10px;font-weight:700;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fl{display:block;margin-top:16px}
+.fl span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fl span i{color:var(--ember);font-style:normal}
+.fl input,.fl select{width:100%;height:52px;border:1px solid #DDD3C6;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;background:#fff;color:var(--text);appearance:none;-webkit-appearance:none}
+.fl select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237D7268' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center}
+.fl input:focus,.fl select:focus{outline:2px solid var(--ember);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--muted);line-height:1.55}
+.agree input{width:20px;height:20px;margin-top:1px;accent-color:var(--ember);flex-shrink:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{margin-top:14px;font-size:14px;color:#D2361E;font-weight:700}
+.submit{width:100%;margin-top:20px;height:58px;border-radius:14px;background:var(--ember);color:#fff;font-size:17px;font-weight:900}
+.done{text-align:center;padding:30px 0 10px}
+.done .ok{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--ember);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+.done h3{margin-top:18px}
+.done p{margin-top:8px;color:var(--muted)}
+.done .btn{margin-top:22px}
+@media (max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:36px}.form{padding:28px 20px}}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:#0E0C0A;color:#8C8177;padding:56px 0 110px;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .logo{color:var(--cream)}
+footer .fflow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#A89D92}
+footer .fflow i{font-style:normal;color:#4A3F37}
+footer .copy{border-top:1px solid #241E1A;padding-top:18px;font-size:12px;color:#5E554D}
+
+/* sticky bottom */
+.dock{position:fixed;left:50%;bottom:16px;z-index:60;transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(20,17,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.35);border:1px solid var(--lineD)}
+.dock.on{transform:translate(-50%,0)}
+.dock a{height:48px;padding:0 22px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.dock .k{background:#FEE500;color:#191600}
+.dock .t{background:var(--ember);color:#fff}
+@media (max-width:420px){.dock{left:12px;right:12px;transform:translateY(140%)}.dock.on{transform:none}.dock a{flex:1;justify-content:center;padding:0 10px;font-size:14px}}
+</style>
+</head>
+<body id="top">
+
+<div class="topbar">고깃집 온라인 홍보 매니저 <b>'숯불이'</b> · 첫 달 무료 · 위약금 없음 · 전화 영업 없음 <a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener">카카오톡 상담</a></div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="숯불이 맨 위로">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 3 5-1-4 0-8 0-11z" fill="#FF6A1A"/><rect x="5" y="25" width="22" height="3" rx="1.5" fill="#F3ECE0"/></svg>
+      숯불이 <small>SOOTBUL</small>
+    </a>
+    <nav aria-label="섹션">
+      <a href="#proof">성과</a><a href="#edge">경쟁력</a><a href="#work">작업물</a><a href="#package">제공 내역</a><a href="#system">진행 방식</a><a href="#case">사례</a><a href="#cost">요금</a><a href="#contact">신청</a>
+    </nav>
+    <a href="#contact" class="hbtn" data-mode="trial">무료 체험 신청</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="badge rv"><b>SOOTBUL</b><span>밀양 숯불 고깃집 직접 운영 사례 · 하루 평균 매출 <strong>1.9배</strong></span></div>
+    <h1 class="rv">사진 한 장으로 검증된 홍보,<br>고깃집 온라인의 <span class="s">기준</span>이 되다</h1>
+    <p class="sub rv">네이버 플레이스·당근 소식, 15초 숏폼, 리뷰 답글까지 매달 대신 올려 드려요. 사장님은 카카오톡으로 사진만 보내 주세요.</p>
+    <div class="ctas rv">
+      <a href="#contact" class="btn p" data-mode="trial">한 달 무료 체험 신청</a>
+      <a href="https://pf.kakao.com/_SxoxieX/chat" class="btn g" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+    </div>
+    <div class="hstats rv">
+      <div><strong><span class="num" data-count="1.9" data-dec="1">0</span><small>배</small></strong><span>하루 평균 매출 (밀양 사례)</span></div>
+      <div><strong><span class="num" data-count="9">0</span>→1<small>곳</small></strong><span>챙겨야 할 플랫폼을 카톡 하나로</span></div>
+      <div><strong><span class="num" data-count="0">0</span><small>원</small></strong><span>첫 달 이용료 · 가입비 · 위약금</span></div>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<!-- PROOF -->
+<section id="proof" class="dark">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Proven by numbers</div>
+      <h2>자신 있게 보여드립니다<br><span class="s"><em>숫자로 증명된</em></span> 방식</h2>
+      <p class="lead">표충사 근처, 주말 단체 손님이 많은 밀양의 숯불 고깃집에서 같은 방식으로 직접 운영해 본 결과예요.</p>
+    </div>
+    <div class="proof">
+      <div class="pstats rv">
+        <div class="pstat hl"><span>하루 평균 매출</span><strong><span class="num" data-count="1.9" data-dec="1">0</span><small>배</small></strong></div>
+        <div class="pstat"><span>9월 하루 평균 매출</span><strong><span class="num" data-count="170">0</span><small>만원</small></strong></div>
+        <div class="pstat"><span>광고 전 대비</span><strong>+<span class="num" data-count="88">0</span><small>%</small></strong></div>
+      </div>
+      <div class="chart rv">
+        <h3>하루 평균 매출 <em>당근 광고 집중한 달마다 상승</em></h3>
+        <div class="plot">
+          <div class="yax"><span>200만</span><span>150만</span><span>100만</span><span>50만</span><span>0</span></div>
+          <div class="bars">
+            <div class="bar"><b>90만원</b><i data-h="45"></i><small>광고 전</small></div>
+            <div class="bar e"><b>149만원 · +64%</b><i data-h="74.5"></i><small>5월 · 광고 집중</small></div>
+            <div class="bar e"><b>170만원 · +88%</b><i data-h="85"></i><small>9월 · 광고 집중</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">※ 한 매장(밀양 한우소달구지)에서 나온 결과예요. 가게마다 상권과 상황이 달라 같은 결과를 보장하지는 않아요.</p>
+  </div>
+</section>
+
+<!-- WHY IT FAILS -->
+<section id="why" class="cream">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Why it fails</div>
+      <h2>고깃집 홍보, <span class="s">맛만 좋아서는</span><br>손님이 찾아오기 어렵습니다</h2>
+      <p class="lead">고기는 자신 있는데 온라인에서는 가게가 잘 안 보이는 이유, 대부분 이 여섯 가지예요.</p>
+    </div>
+    <div class="issues">
+      <div class="issue rv"><div class="no">ISSUE 01</div><h3>장사 내내 불 앞이라<br>홍보할 틈이 없어요</h3><p>점심부터 마감까지 숯불 앞. 글 쓰고 사진 고를 시간은 늘 다음으로 밀려요.</p></div>
+      <div class="issue rv"><div class="no">ISSUE 02</div><h3>플레이스 마지막 소식이<br>몇 달 전이에요</h3><p>손님은 최근 소식이 없는 가게를 '영업하나?' 하고 지나쳐요.</p></div>
+      <div class="issue rv"><div class="no">ISSUE 03</div><h3>체험단·영업 전화에<br>돈만 나간 적 있어요</h3><p>한 번 반짝하고 끝나는 홍보는 다음 달 손님으로 이어지지 않아요.</p></div>
+      <div class="issue rv"><div class="no">ISSUE 04</div><h3>챙겨야 할 플랫폼이<br>9곳이나 돼요</h3><p>플레이스, 카카오맵, 구글, 당근, 밴드, 카페, 배달앱 3곳까지.</p></div>
+      <div class="issue rv"><div class="no">ISSUE 05</div><h3>리뷰 답글을<br>달 여유가 없어요</h3><p>쌓여 가는 리뷰에 답이 없으면 아쉬운 리뷰 하나가 더 크게 보여요.</p></div>
+      <div class="issue rv"><div class="no">ISSUE 06</div><h3>뭘 했고 효과가 있었는지<br>알 수가 없어요</h3><p>맡겨 놓고도 이번 달 무엇이 올라갔는지, 손님 반응은 어땠는지 깜깜해요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANSWER -->
+<section class="dark2">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Sootbul answer</div>
+      <h2>숯불이는 이 문제를<br><span class="s"><em>구조로</em></span> 해결합니다</h2>
+    </div>
+    <div class="answers">
+      <div class="ans rv"><div class="k">TIME</div><div class="q">홍보할 시간이 없다</div><h3>사진만 보내면 끝.<br>나머지는 저희가 올려요</h3><p>매주 월요일 "이번 주 찍을 것"을 보내 드려요. 그대로 찍어 카톡으로 보내시면 돼요.</p></div>
+      <div class="ans rv"><div class="k">CONSISTENCY</div><div class="q">한 번 반짝하고 끝난다</div><h3>매달 정해진 횟수로<br>꾸준히 올려요</h3><p>소식 월 8건, 숏폼 월 4개, 리뷰 답글은 매일. 끊기지 않는 게 가장 큰 차이예요.</p></div>
+      <div class="ans rv"><div class="k">REPORT</div><div class="q">효과를 알 수 없다</div><h3>월말엔 리포트<br>한 장으로 보여 드려요</h3><p>이번 달 한 일, 플레이스 조회수, 전화·길찾기 흐름을 카톡 이미지 한 장으로.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUR EDGES -->
+<section id="edge" class="cream">
+  <div class="wrap">
+    <div class="head c rv">
+      <div class="eyebrow">Four competitive edges</div>
+      <h2>숯불이에는<br><span class="s">맡기고 잊어도 되는</span> 이유가 있습니다</h2>
+    </div>
+    <div class="edges">
+      <article class="edge rv">
+        <div class="eimg" style="background-image:url(/sootbul/assets/hanwoo.jpg)"></div>
+        <div class="etxt">
+          <div class="hanja"><b>壹</b><span>ONE CHANNEL</span></div>
+          <h3>9곳의 플랫폼을<br>카카오톡 채널 하나로 챙깁니다</h3>
+          <p>사장님은 카톡 대화방 하나만 보시면 돼요. 어디에 무엇을 올릴지는 저희가 정해요.</p>
+          <div class="chips"><span class="on">네이버 플레이스</span><span>카카오맵</span><span>구글 리뷰</span><span class="on">당근</span><span>밴드</span><span>네이버 카페</span><span>배달의민족</span><span>쿠팡이츠</span><span>요기요</span></div>
+        </div>
+      </article>
+      <article class="edge rv">
+        <div class="eimg" style="background-image:url(/sootbul/assets/bulgogi.jpg)"></div>
+        <div class="etxt">
+          <div class="hanja"><b>貳</b><span>YOUR VOICE</span></div>
+          <h3>남이 쓴 티 나는 글이 아닌,<br>우리 가게 말투 그대로</h3>
+          <p>처음에 "우리 가게 자랑 3가지"를 여쭤보고 가게 말투를 정해요. 플레이스와 당근에는 채널에 맞춰 다르게 써요.</p>
+          <div class="chips"><span>신메뉴</span><span>점심특선</span><span>오늘 들어온 고기</span><span>휴무·영업시간 공지</span><span>단체 예약</span></div>
+        </div>
+      </article>
+      <article class="edge rv">
+        <div class="eimg" style="background-image:url(/sootbul/assets/shortform-poster.jpg)"></div>
+        <div class="etxt">
+          <div class="hanja"><b>參</b><span>SHORT-FORM</span></div>
+          <h3>3초씩만 찍어 주시면<br>15초 숏폼으로 완성합니다</h3>
+          <p>찍을 장면을 알려 드려요. 자막, 음악, 편집, 인스타그램 업로드까지 저희가 해요.</p>
+          <div class="chips"><span>불판 위 고기</span><span>고기 굽는 장면</span><span>국 끓이는 장면</span><span>가게 외관</span><span>자막·음악 편집</span></div>
+        </div>
+      </article>
+      <article class="edge rv">
+        <div class="eimg" style="background-image:url(/sootbul/assets/lunch.jpg)"></div>
+        <div class="etxt">
+          <div class="hanja"><b>肆</b><span>REVIEW CARE</span></div>
+          <h3>배달앱까지,<br>리뷰 답글은 매일 챙깁니다</h3>
+          <p>새 리뷰가 오면 답글 초안을 매일 미리 써 두어요. 사장님은 읽고 '좋아요'만 누르시면 돼요.</p>
+          <div class="chips"><span>네이버 리뷰</span><span>카카오맵</span><span>배달의민족</span><span>쿠팡이츠</span><span>요기요</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="dark">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Signature work</div>
+      <h2>손님이 기억하는<br><span class="s"><em>소식</em></span>이 있는 가게</h2>
+      <p class="lead">이런 글과 영상을 만들어 올려 드려요. 사진은 사장님이 찍어 보내 주신 것으로 만들어요.</p>
+    </div>
+    <div class="works">
+      <div class="work rv"><div class="wimg" style="background-image:url(/sootbul/assets/bulgogi.jpg)"><span class="tag" style="background:#03A94D">네이버 플레이스</span><span class="ex">예시</span></div><div class="wbody"><small>BEST · 신메뉴 소식</small><h3>[신메뉴] 한우 석쇠불고기</h3><p>투플러스 한우에 간장양념을 더했어요. 석쇠에 직접 구워 드세요.</p></div></div>
+      <div class="work rv"><div class="wimg" style="background-image:url(/sootbul/assets/lunch.jpg)"><span class="tag" style="background:#FF6F0F">당근 비즈프로필</span><span class="ex">예시</span></div><div class="wbody"><small>동네 소식</small><h3>이웃님들, 평일 점심특선 시작해요</h3><p>점심특선 13,000원. 11시 30분부터 2시까지예요.</p></div></div>
+      <div class="work rv"><div class="wimg" style="background-image:url(/sootbul/assets/shortform-poster.jpg);background-position:center 30%"><span class="tag" style="background:#B23A78">인스타그램 릴스</span><span class="ex">예시</span></div><div class="wbody"><small>15초 숏폼</small><h3>숯불 위 등심, 3초 컷 5개</h3><p>사장님이 찍은 짧은 영상에 자막·음악을 입혀 올려요.</p></div></div>
+      <div class="work rv"><div class="wimg" style="background-image:url(/sootbul/assets/hanwoo.jpg)"><span class="tag" style="background:#03A94D">네이버 플레이스</span><span class="ex">예시</span></div><div class="wbody"><small>오늘 들어온 고기</small><h3>오늘의 한우 모듬: 등심, 업진, 갈비살</h3><p>그날 들어온 부위를 사진 한 장과 한 줄로 바로 알려요.</p></div></div>
+      <div class="work rv"><div class="wimg txt">★★★★☆<span class="tag" style="background:var(--ember)">리뷰 답글 · 배달앱 포함</span><span class="ex">예시</span></div><div class="wbody"><small>매일 리뷰 답글</small><h3>"주말이라 기다림이 좀 길었어요"</h3><p>멀리서 와 주셨는데 기다리게 해서 죄송합니다. 주말엔 미리 연락 주시면 자리 준비해 둘게요.</p></div></div>
+      <div class="work rv"><div class="wimg txt" style="font-size:22px;letter-spacing:0;color:#fff;flex-direction:column;gap:4px"><span style="font-size:40px;font-weight:900;color:var(--ember)">▲18%</span><span style="font-size:14px;color:var(--mutedD)">플레이스 조회수</span><span class="tag" style="background:#3A2E27">월말 카톡 리포트</span><span class="ex">예시</span></div><div class="wbody"><small>월 1장</small><h3>11월 리포트 한 장</h3><p>이번 달 한 일과 손님 반응을 카톡 이미지 한 장으로 보내 드려요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3WAY -->
+<section class="cream">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">3Way reach</div>
+      <h2>한 곳에만 기대지 않는<br><span class="s">손님 동선</span>을 만듭니다</h2>
+      <p class="lead">손님이 고깃집을 고르는 길은 셋이에요. 사진 한 장으로 세 길에 모두 가게를 올려 둬요.</p>
+    </div>
+    <div class="chs">
+      <div class="ch rv"><span class="n">01</span><div class="dot" style="background:#03A94D">N</div><h3>네이버 플레이스</h3><div class="who">"근처 고깃집" 검색하는 손님</div><p>최근 소식과 정리된 메뉴·영업시간으로 검색했을 때 믿음이 가는 가게로 보이게 해요.</p></div>
+      <div class="ch rv"><span class="n">02</span><div class="dot" style="background:#FF6F0F">당근</div><h3>당근 비즈프로필</h3><div class="who">퇴근길 동네 이웃</div><p>점심특선, 오늘 들어온 고기 같은 동네 소식으로 가까운 이웃의 발걸음을 모아요.</p></div>
+      <div class="ch rv"><span class="n">03</span><div class="dot" style="background:#B23A78">릴스</div><h3>인스타그램 숏폼</h3><div class="who">눈으로 고르는 손님</div><p>숯불 위에서 익어 가는 15초가 "여기 가 보자"를 만들어요.</p></div>
+    </div>
+    <p class="flowline rv">사진 한 장 → <b>세 갈래의 손님</b> → 리뷰 답글로 다시 찾는 단골</p>
+  </div>
+</section>
+
+<!-- PACKAGE -->
+<section id="package" class="dark">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Monthly package</div>
+      <h2>요금보다 중요한 것은<br><span class="s"><em>실제로 올라가는</em></span> 양입니다</h2>
+      <p class="lead">한 달 기준 제공 내역이에요. 사진 보정, 글 작성, 게시까지 전부 포함이에요.</p>
+    </div>
+    <div class="pack">
+      <div class="ring rv" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#27211D" stroke-width="26"/>
+          <circle class="seg" cx="100" cy="100" r="80" fill="none" stroke="#FF6A1A" stroke-width="26" data-from="0" data-len="0.6667"/>
+          <circle class="seg" cx="100" cy="100" r="80" fill="none" stroke="#B23A78" stroke-width="26" data-from="0.6667" data-len="0.3333"/>
+        </svg>
+        <div class="c"><small>한 달에 올라가는 콘텐츠</small><strong><span class="num" data-count="12">0</span>건+</strong><span>리뷰 답글은 매일 별도</span></div>
+      </div>
+      <div class="plist">
+        <div class="pi rv"><i style="background:#FF6A1A"></i><div><h4>소식 글</h4><p>네이버 플레이스 4건 + 당근 비즈프로필 4건</p></div><strong>8<small>건</small></strong></div>
+        <div class="pi rv"><i style="background:#B23A78"></i><div><h4>15초 숏폼 영상</h4><p>자막·음악·편집, 인스타그램 업로드까지</p></div><strong>4<small>개</small></strong></div>
+        <div class="pi rv"><i style="background:#9A7452"></i><div><h4>리뷰 답글</h4><p>배달앱 포함, 초안을 매일 미리</p></div><strong>매일</strong></div>
+        <div class="pi rv"><i style="background:#F3ECE0"></i><div><h4>월말 카톡 리포트</h4><p>한 일 · 조회수 · 전화·길찾기 흐름</p></div><strong>1<small>장</small></strong></div>
+        <p class="note rv">※ 휴무·영업시간 변경 공지는 횟수와 별도로 바로 올려 드려요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system" class="cream">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Operating system</div>
+      <h2>홍보의 기준은 높이고,<br><span class="s">사장님의 일</span>은 줄입니다</h2>
+      <p class="lead">언제, 무엇을, 어떻게 하시면 되는지 그대로 적었어요. 나머지는 모두 저희가 해요.</p>
+    </div>
+    <div class="steps3">
+      <div class="st3 rv">
+        <div class="when"><b>01</b><strong>처음 한 번</strong><span>시작하는 주</span></div>
+        <div class="me"><h4>사장님이 하실 일</h4><h5>초대 수락 + 메뉴판 사진 1장</h5><ul><li>보내 드리는 링크로 스마트플레이스·당근 매니저 초대 수락</li><li>메뉴판과 가게 외관 사진을 카톡으로 보내기</li><li>"우리 가게 자랑 3가지" 질문에 답하기</li></ul></div>
+        <div class="us"><h4>저희가 하는 일</h4><p>플레이스 소개글·메뉴·영업시간 정리, 당근 프로필 세팅, 가게 말투 정하기. 이렇게 정리한 채널은 그만두셔도 그대로 남아요.</p></div>
+      </div>
+      <div class="st3 rv">
+        <div class="when"><b>02</b><strong>일주일에 한두 번</strong><span>장사 중 틈틈이</span></div>
+        <div class="me"><h4>사장님이 하실 일</h4><h5>폰으로 찍어 카톡으로 보내기</h5><ul><li>매주 월요일 "이번 주 찍을 것" 목록대로</li><li>예: 불판 위 고기 사진, 고기 굽는 장면 3초 영상</li><li>휴무·신메뉴는 "내일 휴무"처럼 말 한 줄도 OK</li></ul></div>
+        <div class="us"><h4>저희가 하는 일</h4><p>사진 보정, 플레이스·당근 소식 글 작성, 숏폼 편집(자막·음악). 리뷰 답글 초안도 매일 미리 써 두어요.</p></div>
+      </div>
+      <div class="st3 rv">
+        <div class="when"><b>03</b><strong>초안이 오면</strong><span>카톡 알림으로</span></div>
+        <div class="me"><h4>사장님이 하실 일</h4><h5>읽어 보고 버튼 하나 누르기</h5><ul><li>괜찮으면 '좋아요'</li><li>고칠 곳이 있으면 '고쳐 주세요' + "가격 틀렸어요" 같은 한 줄</li></ul></div>
+        <div class="us"><h4>저희가 하는 일</h4><p>'좋아요'를 누르신 글·영상·답글을 플레이스, 당근, 인스타그램, 배달앱에 올려요. 월말엔 리포트 한 장을 보내 드려요.</p></div>
+      </div>
+    </div>
+    <div class="support rv">
+      <h3>숯불이가 대신 해 드리는 <em>10가지</em></h3>
+      <div class="sgrid">
+        <div><b>01</b><p>플레이스 소개글 정리</p></div>
+        <div><b>02</b><p>메뉴·영업시간 정리</p></div>
+        <div><b>03</b><p>당근 프로필 세팅</p></div>
+        <div><b>04</b><p>가게 말투 정하기</p></div>
+        <div><b>05</b><p>"이번 주 찍을 것" 목록</p></div>
+        <div><b>06</b><p>사진 보정</p></div>
+        <div><b>07</b><p>소식 글 작성·게시</p></div>
+        <div><b>08</b><p>숏폼 편집·업로드</p></div>
+        <div><b>09</b><p>리뷰 답글 (배달앱 포함)</p></div>
+        <div><b>10</b><p>월말 카톡 리포트</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section id="case" class="dark">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Store story</div>
+      <h2>같은 방식으로<br><span class="s"><em>직접 운영한</em></span> 가게의 이야기</h2>
+    </div>
+    <div class="case rv">
+      <div class="cimg"><span>CASE 01</span></div>
+      <div class="cbody">
+        <small>경남 밀양 · 숯불 고깃집</small>
+        <h3>밀양 한우소달구지</h3>
+        <div class="tags"><span>표충사 근처</span><span>주말 단체 손님</span><span>당근 광고 집중</span></div>
+        <div class="mrow">
+          <div><small>광고 전</small><strong>90<small>만원</small></strong></div>
+          <div><small>5월 · 광고 집중</small><strong>149<small>만원</small></strong></div>
+          <div class="top"><small>9월 · 광고 집중</small><strong>170<small>만원</small></strong></div>
+        </div>
+        <p class="callout">당근 광고를 집중한 9월, 하루 평균 매출 <em>1.9배</em></p>
+        <p class="note">※ 하루 평균 매출 기준. 한 매장의 결과이며 같은 결과를 보장하지 않아요.</p>
+      </div>
+    </div>
+    <div class="fit">
+      <div class="rv"><b>FOR</b><p>김해 장유·내외동 숯불 고깃집</p></div>
+      <div class="rv"><b>FOR</b><p>사장님 부부 운영, 홍보 담당이 없는 가게</p></div>
+      <div class="rv"><b>FOR</b><p>체험단·영업 전화에 지친 사장님</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section id="cost" class="cream">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Pricing</div>
+      <h2>부담 없이 시작하도록<br><span class="s">합리적으로</span> 설계했습니다</h2>
+      <p class="lead">먼저 한 달, 무료로 맡겨 보세요. 체험이 끝나기 전에 계속할지 먼저 여쭤봐요.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier free rv">
+        <div class="tk">NO COST <span>3가지 없음</span></div>
+        <h3>처음부터 받지 않는 비용</h3>
+        <div class="zero">
+          <div><b>가입비</b><strong>0원</strong></div>
+          <div><b>선불</b><span><small>매달 결제</small><strong>없음</strong></span></div>
+          <div><b>위약금</b><span><small>언제든 해지</small><strong>없음</strong></span></div>
+        </div>
+      </div>
+      <div class="tier rv">
+        <div class="tk">MONTHLY <span>VAT 별도</span></div>
+        <h3>월 이용료</h3>
+        <div class="plan">
+          <div class="go"><small>1개월 차</small><s>150,000원</s><strong>무료</strong><span>서비스 전부 그대로</span></div>
+          <div><small>2~3개월 차</small><s>150,000원</s><strong>19,900원</strong><span>월 · 87% 할인</span></div>
+          <div><small>4개월 차부터</small><s style="visibility:hidden">-</s><strong>150,000원</strong><span>월</span></div>
+        </div>
+        <p class="tn">※ 무료 체험이 끝나도 자동 결제되지 않아요. 끝나기 전에 리포트와 함께 카카오톡 채널로 먼저 여쭤봐요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="dark2">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">Process</div>
+      <h2>신청부터 매달 리포트까지<br><span class="s"><em>함께합니다</em></span></h2>
+    </div>
+    <div class="proc">
+      <div class="pr rv"><h4>무료 체험 신청</h4><p>이 페이지에서 1분이면 끝나요.</p></div>
+      <div class="pr rv"><h4>카톡 채널 연락</h4><p>고르신 시간에 카카오톡으로 먼저 연락드려요.</p></div>
+      <div class="pr rv"><h4>매니저 초대 수락</h4><p>비밀번호 없이 권한 초대로 관리해요.</p></div>
+      <div class="pr rv"><h4>가게 정리</h4><p>소개글·메뉴·영업시간 정리와 가게 말투 정하기.</p></div>
+      <div class="pr rv"><h4>이번 주 찍을 것</h4><p>매주 월요일, 찍을 장면 목록을 보내 드려요.</p></div>
+      <div class="pr rv"><h4>초안 확인</h4><p>'좋아요' 또는 '고쳐 주세요' 한 번.</p></div>
+      <div class="pr rv"><h4>게시</h4><p>플레이스·당근·인스타그램·배달앱에 올려요.</p></div>
+      <div class="pr rv"><h4>월말 리포트</h4><p>한 달 한 일과 손님 반응을 한 장으로.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="cream" style="padding:100px 0">
+  <div class="wrap">
+    <div class="head c rv"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div>
+    <div class="faq rv">
+      <details><summary><span><b>Q</b>무료 체험이 끝나면 자동 결제되나요?</span></summary><p>아니요. 끝나기 전에 리포트와 함께 카카오톡 채널로 먼저 여쭤봐요.</p></details>
+      <details><summary><span><b>Q</b>계정 비밀번호를 알려줘야 하나요?</span></summary><p>매니저 권한 초대로 관리해요. 권한을 나눌 수 없는 곳은 완성본을 보내 드려요.</p></details>
+      <details><summary><span><b>Q</b>상위 노출을 보장하나요?</span></summary><p>보장하지 않아요. 순위 조작 없이 꾸준한 관리로 보이게 만들고, 결과는 매달 숫자로 보여 드려요.</p></details>
+      <details><summary><span><b>Q</b>체험단 업체와 같이 써도 되나요?</span></summary><p>네. 체험단은 외부 후기, 저희는 우리 가게 채널이라 겹치지 않아요.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <div class="wrap rv">
+    <h2>사장님은 고기만 구우세요.<br><span class="s">온라인은 저희가 굴립니다.</span></h2>
+    <p>첫 달 무료 · 선불·위약금 없음 · 전화 영업 없음</p>
+    <div class="ctas">
+      <a href="#contact" class="btn p" data-mode="trial">한 달 무료 체험 신청</a>
+      <a href="https://pf.kakao.com/_SxoxieX/chat" class="btn g" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Contact us</div>
+      <h2>홍보 고민 많으시죠?<br><span class="s"><em>첫 달은 제가 무료로</em></span><br>탈게요!</h2>
+      <p class="lead">남겨 주시면 고르신 시간에 카카오톡 채널로 먼저 연락드려요. 전화 영업은 하지 않아요.</p>
+      <div class="cinfo">
+        <div><b>✓</b>첫 달 무료, 서비스 전부 그대로</div>
+        <div><b>✓</b>가입비·선불·위약금 없음</div>
+        <div><b>✓</b>체험이 끝나기 전에 먼저 여쭤봐요</div>
+      </div>
+      <div class="ctas"><a href="https://pf.kakao.com/_SxoxieX/chat" class="btn k" target="_blank" rel="noopener">카카오톡으로 바로 상담하기</a></div>
+    </div>
+    <div class="form rv">
+      <div id="leadForm">
+        <h3>신청서</h3>
+        <p class="fs">1분이면 끝나요.</p>
+        <div class="seg" role="group" aria-label="신청 종류">
+          <button type="button" data-seg="trial" aria-pressed="true">한 달 무료 체험</button>
+          <button type="button" data-seg="consult" aria-pressed="false">상담만 받기</button>
+        </div>
+        <label class="fl"><span>가게 이름 <i>*</i></span><input id="f-store" autocomplete="organization" placeholder="예: 숯불이네 고깃집"></label>
+        <div class="row2">
+          <label class="fl"><span>사장님 성함 <i>*</i></span><input id="f-name" autocomplete="name" placeholder="홍길동"></label>
+          <label class="fl"><span>휴대폰 번호 <i>*</i></span><input id="f-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678"></label>
+        </div>
+        <div class="row2">
+          <label class="fl"><span>가게 지역</span><select id="f-area"><option>김해 장유</option><option>김해 내외동</option><option>김해 그 외 지역</option><option>김해 밖</option></select></label>
+          <label class="fl"><span>연락받기 편한 시간</span><select id="f-time"><option>오전 10~11시 (장사 전)</option><option>오후 3~5시 (브레이크 타임)</option><option>밤 10시 이후 (마감 후)</option></select></label>
+        </div>
+        <label class="hp" aria-hidden="true">회사 <input id="f-hp" tabindex="-1" autocomplete="off"></label>
+        <label class="agree"><input type="checkbox" id="f-agree"><span>상담 연락을 위한 개인정보(가게 이름, 성함, 휴대폰 번호) 수집·이용에 동의해요. 보관 기간: 상담 종료 후 1년</span></label>
+        <p class="msg" id="leadMsg" hidden></p>
+        <button type="button" class="submit" id="submitBtn">무료 체험 신청하기</button>
+      </div>
+      <div id="leadDone" class="done" hidden>
+        <div class="ok">✓</div>
+        <h3>신청이 접수됐어요</h3>
+        <p>고르신 시간에 카카오톡 채널로 연락드릴게요.<br>채널을 추가해 두시면 메시지를 놓치지 않아요.</p>
+        <a href="https://pf.kakao.com/_SxoxieX" class="btn k" target="_blank" rel="noopener">카카오톡 채널 추가하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 3 5-1-4 0-8 0-11z" fill="#FF6A1A"/><rect x="5" y="25" width="22" height="3" rx="1.5" fill="#F3ECE0"/></svg>숯불이 <small>고깃집 온라인 홍보 매니저</small></div>
+    <div>대표 변지혜 · 경남 김해 · 문의는 <a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener" style="color:#FF8A45">카카오톡 채널 상담</a>으로</div>
+    <div class="fflow">신청 <i>→</i> 카톡 연락 <i>→</i> 초대 수락 <i>→</i> 사진 보내기 <i>→</i> 초안 확인 <i>→</i> 게시 <i>→</i> 월말 리포트</div>
+    <div class="copy">© 숯불이. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="k" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+  <a class="t" href="#contact" data-mode="trial">무료 체험 신청</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 숫자 카운트업 */
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    var to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    if (reduce || !to) { el.textContent = to.toFixed(dec); return; }
+    var t0 = null, dur = 1400;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  /* 도넛 그래프 */
+  var C = 2 * Math.PI * 80;
+  function ring(svg) {
+    svg.querySelectorAll('circle.seg').forEach(function (c) {
+      var len = parseFloat(c.dataset.len) * C, from = parseFloat(c.dataset.from) * C;
+      c.style.strokeDasharray = Math.max(0, len - 3) + ' ' + C;
+      c.style.strokeDashoffset = -from;
+    });
+  }
+  document.querySelectorAll('circle.seg').forEach(function (c) { c.style.strokeDasharray = '0 ' + C; });
+
+  function activate(el) {
+    el.classList.add('on');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+    el.querySelectorAll('.bar i').forEach(function (b) { b.style.height = b.dataset.h + '%'; });
+    var s = el.querySelector('svg'); if (s && el.classList.contains('ring')) ring(s);
+  }
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { activate(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el, i) {
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else { items.forEach(activate); }
+
+  /* 하단 버튼: 첫 화면을 지나면 나타나요 */
+  var dock = document.getElementById('dock'), contact = document.getElementById('contact');
+  function dockUpd() {
+    var r = contact.getBoundingClientRect();
+    var nearForm = r.top < window.innerHeight * 0.7 && r.bottom > 0;
+    dock.classList.toggle('on', window.scrollY > window.innerHeight * 0.8 && !nearForm);
+  }
+  window.addEventListener('scroll', dockUpd, { passive: true }); dockUpd();
+
+  /* 신청 종류 */
+  var mode = 'trial', sending = false, btn = document.getElementById('submitBtn');
+  function setMode(m) {
+    mode = m === 'consult' ? 'consult' : 'trial';
+    document.querySelectorAll('[data-seg]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.seg === mode); });
+    btn.textContent = mode === 'trial' ? '무료 체험 신청하기' : '상담 신청하기';
+  }
+  document.querySelectorAll('[data-seg]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.seg); }); });
+  document.querySelectorAll('a[data-mode]').forEach(function (a) { a.addEventListener('click', function () { setMode(a.dataset.mode); }); });
+
+  /* 신청서 보내기: 기존 숯불이 페이지와 같은 곳(leads)으로 들어가요 */
+  var SB_URL = 'https://mwgbiuvixnqzeriqliin.supabase.co/rest/v1/leads';
+  var SB_KEY = 'sb_publishable_VIbsbNoPSKdOn7BgbVAm5w_lcgjdzFq'; // 공개용 키: 신청서 넣기만 가능, 읽기 불가 (RLS)
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function showMsg(t) { var m = document.getElementById('leadMsg'); m.textContent = t; m.hidden = !t; }
+  btn.addEventListener('click', function () {
+    if (sending) return;
+    var store = val('f-store'), name = val('f-name'), tel = val('f-tel').replace(/[^0-9]/g, '');
+    if (!store) return showMsg('가게 이름을 적어 주세요.');
+    if (!name) return showMsg('성함을 적어 주세요.');
+    if (!/^01[016789][0-9]{7,8}$/.test(tel)) return showMsg('휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678');
+    if (!document.getElementById('f-agree').checked) return showMsg('개인정보 수집·이용에 동의해 주셔야 연락드릴 수 있어요.');
+    if (val('f-hp')) return;
+    tel = tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    sending = true; showMsg(''); btn.style.opacity = '0.6';
+    fetch(SB_URL, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ mode: mode, store_name: store, owner_name: name, phone: tel, area: val('f-area'), contact_time: val('f-time'), agreed: true })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('leadForm').hidden = true;
+      document.getElementById('leadDone').hidden = false;
+    }).catch(function () {
+      showMsg('지금 신청이 전송되지 않았어요. 잠시 뒤 다시 눌러 주세요.');
+    }).then(function () { sending = false; btn.style.opacity = ''; });
+  });
+})();
+</script>
+</body>
+</html>
