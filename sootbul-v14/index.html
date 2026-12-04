@@ -612,6 +612,26 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 .pstep.on .pdot{border-color:var(--ink);background:var(--ink)}
 .hbar[aria-pressed=true] .tr i,.hbar.last[aria-pressed=true] .tr i,.cbar.hi .tr i{background:var(--or)}
 .prog i{background:var(--or)}
+
+/* ===== 프롤로그 인터뷰 ===== */
+.intro{padding:20px 0 8px}
+.iv{position:relative;margin:0 auto;width:min(100%,calc((100vh - 112px - 96px) * 16 / 9));width:min(100%,calc((100svh - 112px - 96px) * 16 / 9));aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#111}
+.iv video{width:100%;height:100%;object-fit:cover;display:block}
+.iv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 26%,transparent 62%,rgba(0,0,0,.65) 100%);pointer-events:none}
+.iv-top{position:absolute;z-index:1;left:24px;right:24px;top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#fff}
+.iv-rec{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.45);font-size:12px;font-weight:700;letter-spacing:.08em}
+.iv-rec i{width:8px;height:8px;border-radius:50%;background:#FF3B30;animation:rec 1.2s infinite}
+@keyframes rec{50%{opacity:.25}}
+.iv-q{font-size:clamp(20px,2.4vw,32px);font-weight:700;letter-spacing:-0.03em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.iv-sub{position:absolute;z-index:1;left:50%;bottom:24px;transform:translateX(-50%);width:min(92%,760px);text-align:center;font-size:clamp(16px,1.8vw,24px);font-weight:600;line-height:1.45;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);opacity:0;transition:opacity .6s}
+.iv-sub.on{opacity:1}
+.iv-snd{position:absolute;z-index:2;right:16px;top:16px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.88);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.iv-snd .w{display:none}
+.iv-snd[aria-pressed=true] .w{display:inline}.iv-snd[aria-pressed=true] .x{display:none}
+.iv-ai{position:absolute;z-index:1;left:16px;bottom:12px;font-size:11.5px;color:rgba(255,255,255,.75)}
+.iv-next{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:14px auto 0;min-height:44px;padding:0 16px;color:var(--sub);font-size:15px;font-weight:600;text-decoration:none}
+.iv-next:hover{color:var(--ink)}
+@media (max-width:600px){.intro{padding-top:12px}.iv{border-radius:20px}.iv-top{left:14px;right:110px;top:14px}.iv-q{font-size:16px}.iv-sub{bottom:24px;font-size:14px}.iv-snd{min-height:34px;padding:0 10px;font-size:12.5px;right:10px;top:10px}.iv-rec{display:none}}
 </style>
 </head>
 <body>
@@ -636,8 +656,22 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 
 <main id="top">
 
+<!-- 1. 프롤로그: 인터뷰 장면 -->
+<section class="intro" aria-label="사장님 인터뷰">
+  <div class="wrap">
+    <div class="iv">
+      <video id="ivVid" src="/sootbul-v14/assets/interview-gif.mp4" poster="/sootbul-v14/assets/owner-interview.png" muted playsinline autoplay loop preload="auto"></video>
+      <div class="iv-top"><span class="iv-rec"><i></i>INTERVIEW</span><span class="iv-q">Q. 사장님, 이번 주 홍보는요?</span></div>
+      <p class="iv-sub" id="ivSub">“사진 한 장 보냈더니요, 플레이스랑 당근에 벌써 다 올라가 있더라고요.”</p>
+      <button type="button" class="iv-snd" id="ivSnd" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg><span>소리 켜기</span></button>
+      <span class="iv-ai">AI로 만든 예시 장면</span>
+    </div>
+    <a class="iv-next" href="#main-hero">숯불이가 하는 일 보기<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
 <!-- 2. 첫 화면 (v14: 트렌디) -->
-<section class="hero4">
+<section class="hero4" id="main-hero">
   <div class="wrap h4-grid">
     <div class="h4-copy">
       <span class="h4-chip"><i></i>김해 고깃집 전용 · 첫 달 무료</span>
@@ -1327,6 +1361,21 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     document.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; cg.classList.add('on'); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
     document.addEventListener('pointerleave', function () { cg.classList.remove('on'); });
     document.documentElement.addEventListener('mouseleave', function () { cg.classList.remove('on'); });
+  }
+
+
+  /* 프롤로그 인터뷰: 자막 등장 + 소리 켜기 */
+  var iv = document.getElementById('ivVid'), ivSub = document.getElementById('ivSub'), ivSnd = document.getElementById('ivSnd');
+  if (iv) {
+    var p0 = iv.play(); if (p0 && p0.catch) p0.catch(function () {});
+    iv.addEventListener('timeupdate', function () { ivSub.classList.toggle('on', iv.currentTime > 0.6); });
+    if (reduce) ivSub.classList.add('on');
+    ivSnd.addEventListener('click', function () {
+      var on = iv.muted; iv.muted = !on;
+      if (on) { iv.currentTime = 0; var pp2 = iv.play(); if (pp2 && pp2.catch) pp2.catch(function () {}); }
+      ivSnd.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ivSnd.querySelector('span').textContent = on ? '소리 끄기' : '소리 켜기';
+    });
   }
 
   /* 첫 화면 한 줄: 올린 것이 바뀌어요 */
