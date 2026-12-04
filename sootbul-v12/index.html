@@ -436,17 +436,17 @@ p{margin:0}
 }
 
 /* ===== v12 첫 화면: 하늘색 그라데이션 + 샴페인 레트로 폰 ===== */
-.hero2{position:relative;overflow:hidden;background:linear-gradient(180deg,#B9CBDD 0%,#CCD9E6 38%,#E4EAF0 78%,var(--bg) 100%);padding:28px 0 clamp(48px,6vw,80px)}
-.hero2::before{content:"";position:absolute;left:50%;top:44%;width:min(900px,120vw);height:min(900px,120vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.hero2{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFD9C2 0%,#FFE6D6 36%,#FFF1E8 72%,var(--bg) 100%);padding:28px 0 clamp(48px,6vw,80px)}
+.hero2::before{content:"";position:absolute;left:50%;top:44%;width:min(900px,120vw);height:min(900px,120vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,250,244,.7),rgba(255,250,244,0));pointer-events:none}
 .hero2-in{position:relative;max-width:760px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .h2-logo{display:flex;align-items:center;gap:10px;color:#2A2522}
 .h2-logo svg{width:34px;height:34px}
 .h2-logo span{display:flex;flex-direction:column;align-items:flex-start;line-height:1;font-size:21px;font-weight:700;letter-spacing:-0.03em}
-.h2-logo small{margin-top:4px;font-size:11.5px;font-weight:500;letter-spacing:0;color:#55606B}
+.h2-logo small{margin-top:4px;font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--sub)}
 .hero2 h1{margin-top:16px;font-size:clamp(28px,3.4vw,40px)}
 .hero2 h1 .hl{color:var(--orD)}
-.h2-sub{margin-top:8px;font-size:16.5px;color:#4A5560}
-.retro{position:relative;margin-top:22px;--h:clamp(320px,calc(100vh - 380px),540px);--h:clamp(320px,calc(100svh - 380px),540px);height:var(--h);width:calc(var(--h)*330/560);border-radius:calc(var(--h)*0.082);padding:calc(var(--h)*0.118) calc(var(--h)*0.027) calc(var(--h)*0.146);background:linear-gradient(135deg,#FAFBFC 0%,#E3E6EA 30%,#C6CCD3 62%,#EEF0F3 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -3px 6px rgba(70,80,95,.22),0 2px 0 #A7AEB7,0 40px 70px rgba(52,70,90,.28),0 12px 24px rgba(52,70,90,.18)}
+.h2-sub{margin-top:8px;font-size:16.5px;color:var(--sub)}
+.retro{position:relative;margin-top:22px;--h:clamp(320px,calc(100vh - 380px),540px);--h:clamp(320px,calc(100svh - 380px),540px);height:var(--h);width:calc(var(--h)*330/560);border-radius:calc(var(--h)*0.082);padding:calc(var(--h)*0.118) calc(var(--h)*0.027) calc(var(--h)*0.146);background:linear-gradient(135deg,#FAFBFC 0%,#E3E6EA 30%,#C6CCD3 62%,#EEF0F3 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -3px 6px rgba(70,80,95,.22),0 2px 0 #A7AEB7,0 40px 70px rgba(120,60,20,.22),0 12px 24px rgba(120,60,20,.14)}
 .retro::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--h)*0.082 - 6px);background:linear-gradient(180deg,#FCFCFD,#ECEFF2);box-shadow:inset 0 1px 2px rgba(70,80,95,.22)}
 .retro::after{content:"";position:absolute;right:-3px;top:120px;width:4px;height:44px;border-radius:2px;background:#B3BAC3;box-shadow:0 60px 0 #B3BAC3}
 .rt-ear{position:absolute;z-index:1;left:50%;top:9%;width:calc(var(--h)*0.104);height:7px;transform:translateX(-50%);border-radius:5px;background:#3A3530;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
@@ -455,7 +455,7 @@ p{margin:0}
 .rt-screen video{width:100%;height:100%;object-fit:cover;display:block}
 .rt-dot{position:absolute;z-index:1;left:11%;bottom:11%;width:5px;height:5px;border-radius:50%;background:#8A929C}
 .rt-home{position:absolute;z-index:1;left:50%;bottom:6.5%;width:20%;height:10%;max-height:34px;transform:translateX(-50%);border-radius:17px;border:2px solid #A9B1BA;background:linear-gradient(180deg,#F8F9FA,#E1E5E9)}
-.h2-cap{margin-top:12px;font-size:13.5px;color:#55606B}
+.h2-cap{margin-top:12px;font-size:13.5px;color:var(--sub)}
 .h2-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 .h2-offer{justify-content:center}
 @media (max-width:600px){.h2-btns .btn{flex:1 1 100%}.h2-sub{font-size:15px}.hero2{padding-top:20px}.hero2 h1{font-size:26px}.h2-logo{display:none}.retro{margin-top:16px;--h:clamp(300px,calc(100vh - 384px),520px);--h:clamp(280px,calc(100svh - 384px),520px)}}
