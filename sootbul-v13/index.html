@@ -504,8 +504,8 @@ p{margin:0}
 .h3-logo small{font-size:10.5px;font-weight:500;color:var(--sub);margin-top:3px}
 .hero3 h1{margin-top:16px;font-size:clamp(30px,3.6vw,44px);color:var(--ink);letter-spacing:-0.03em}
 .h3-en{margin-top:6px;font-size:clamp(14px,1.4vw,17px);font-weight:600;color:#FFC93C}
-.mon{--h:clamp(320px,calc(100vh - 380px),620px);--h:clamp(320px,calc(100svh - 380px),620px);position:relative;margin-top:20px;width:calc(var(--h)*0.94);display:flex;flex-direction:column;align-items:center}
-.mbody{position:relative;z-index:1;width:100%;height:var(--h);border-radius:calc(var(--h)*0.035);padding:calc(var(--h)*0.075) calc(var(--h)*0.045) calc(var(--h)*0.13);background:linear-gradient(160deg,#4A4A48 0%,#2C2C2B 35%,#1C1C1B 70%,#2A2A29 100%);box-shadow:inset 0 0 0 2px #555,inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 14px rgba(0,0,0,.6),0 30px 60px rgba(90,40,10,.3),0 10px 20px rgba(90,40,10,.18)}
+.mon{--h:clamp(340px,calc(100vh - 330px),700px);--h:clamp(340px,calc(100svh - 330px),700px);position:relative;margin-top:20px;width:calc(var(--h)*0.96);max-width:calc(100vw - 120px);display:flex;flex-direction:column;align-items:center}
+.mbody{position:relative;z-index:1;width:100%;height:var(--h);border-radius:calc(var(--h)*0.035);padding:calc(var(--h)*0.07) calc(var(--h)*0.035) calc(var(--h)*0.12);background:linear-gradient(160deg,#4A4A48 0%,#2C2C2B 35%,#1C1C1B 70%,#2A2A29 100%);box-shadow:inset 0 0 0 2px #555,inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 14px rgba(0,0,0,.6),0 30px 60px rgba(90,40,10,.3),0 10px 20px rgba(90,40,10,.18)}
 .mbody::before{content:"";position:absolute;inset:calc(var(--h)*0.018);border-radius:calc(var(--h)*0.025);border:1px solid rgba(255,255,255,.08);background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px);pointer-events:none}
 .sc{position:absolute;width:calc(var(--h)*0.028);height:calc(var(--h)*0.028);border-radius:50%;background:radial-gradient(circle at 35% 35%,#9A9A98,#3A3A38 60%,#1A1A19);box-shadow:0 1px 1px rgba(0,0,0,.6)}
 .sc::after{content:"";position:absolute;left:20%;right:20%;top:46%;height:1.5px;background:#222;transform:rotate(35deg)}
@@ -529,17 +529,23 @@ p{margin:0}
 .pwr i{width:calc(var(--h)*0.04);height:calc(var(--h)*0.026);border-radius:3px;background:radial-gradient(circle,#7CFF6B,#2FB82A 60%,#1C6E19);box-shadow:0 0 10px rgba(90,255,80,.7)}
 .mknob{position:absolute;z-index:0;top:calc(var(--h)*0.38);width:calc(var(--h)*0.07);height:calc(var(--h)*0.13);border-radius:calc(var(--h)*0.02);background:linear-gradient(90deg,#1A1A19,#5A5A58 45%,#1E1E1D);box-shadow:0 4px 10px rgba(0,0,0,.6)}
 .mknob.l{left:calc(var(--h)*-0.06)}.mknob.r{right:calc(var(--h)*-0.06)}
-.stand{width:calc(var(--h)*0.5);margin-top:-2px;height:calc(var(--h)*0.16);overflow:hidden}
+.stand-x{width:calc(var(--h)*0.5);margin-top:-2px;height:calc(var(--h)*0.16);overflow:hidden}
 .stand svg{width:100%;height:auto;display:block}
-.h3-ans{position:relative;z-index:2;margin-top:calc(var(--h)*-0.11);padding:0 12px;font-size:clamp(17px,1.6vw,20px);font-weight:700;color:var(--ink);text-shadow:0 0 12px rgba(255,241,232,.95),0 0 4px rgba(255,241,232,.95)}
+.h3-ans{position:relative;z-index:2;margin-top:18px;padding:0 12px;font-size:clamp(17px,1.6vw,20px);font-weight:700;color:var(--ink);text-shadow:0 0 12px rgba(255,241,232,.95),0 0 4px rgba(255,241,232,.95)}
 .h3-ans-en{position:relative;z-index:2;margin-top:2px;font-size:15px;font-style:italic;font-weight:600;color:#FFC93C;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.h3-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:calc(var(--h)*0.1)}
+.h3-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 .h3-meta{margin-top:14px;font-size:14.5px;color:var(--sub)}
-@media (max-width:600px){.hero3{padding-top:18px}.hero3 h1{font-size:26px}.mon{--h:clamp(260px,calc(100vh - 412px),520px);--h:clamp(260px,calc(100svh - 412px),520px);max-width:calc(100vw - 40px)}.h3-btns .btn{flex:1 1 100%}.mpanel .keys i:nth-child(n+3),.mpanel .dials i:nth-child(n+3){display:none}}
+@media (max-width:600px){.hero3{padding-top:18px}.hero3 h1{font-size:26px}.mon{--h:clamp(250px,calc(100vh - 386px),560px);--h:clamp(250px,calc(100svh - 386px),560px);max-width:calc(100vw - 32px)}.h3-btns .btn{flex:1 1 100%}.mpanel .keys i:nth-child(n+3),.mpanel .dials i:nth-child(n+3){display:none}}
+
+/* ===== 마우스를 따라오는 그라데이션 ===== */
+.cglow{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:multiply;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,178,130,.30),rgba(255,214,180,.16) 45%,transparent 70%)}
+.cglow.on{opacity:1}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cglow{display:none}}
 </style>
 </head>
 <body>
 
+<div class="cglow" id="cglow" aria-hidden="true"></div>
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
 <header class="hdr">
   <div class="hdr-row">
@@ -577,9 +583,6 @@ p{margin:0}
           <span class="dials"><i><em>BRIGHT</em></i><i><em>CONTRAST</em></i><i><em>CHROMA</em></i><i><em>PHASE</em></i></span>
           <span class="pwr"><i></i><em>POWER</em></span>
         </div>
-      </div>
-      <div class="stand" aria-hidden="true">
-        <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMin meet"><defs><linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#2A2A2A"/><stop offset=".45" stop-color="#6A6A6A"/><stop offset="1" stop-color="#1E1E1E"/></linearGradient></defs><rect x="91" y="0" width="18" height="96" fill="url(#pole)"/><rect x="86" y="88" width="28" height="16" rx="3" fill="#2E2E2E"/><path d="M96 102L40 150M100 104V150M104 102L160 150" stroke="#3A3A3A" stroke-width="7" stroke-linecap="round"/></svg>
       </div>
     </div>
     <p class="h3-ans">사진 한 장 보냈더니, 숯불이가 다 올려 줬어요.</p>
@@ -1242,6 +1245,21 @@ p{margin:0}
   /* v12: 첫 화면 영상 자동 재생 (동작 줄이기면 정지 화면) */
   var hv = document.getElementById('heroVid');
   if (hv && !reduce) { hv.autoplay = true; var pp = hv.play(); if (pp && pp.catch) pp.catch(function () {}); }
+
+
+  /* 마우스를 따라오는 그라데이션 (부드럽게 따라가요) */
+  var cg = document.getElementById('cglow');
+  if (cg && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
+    var tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty, run = false;
+    var loop = function () {
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      cg.style.setProperty('--mx', cx.toFixed(1) + 'px'); cg.style.setProperty('--my', cy.toFixed(1) + 'px');
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) requestAnimationFrame(loop); else run = false;
+    };
+    document.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; cg.classList.add('on'); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
+    document.addEventListener('pointerleave', function () { cg.classList.remove('on'); });
+    document.documentElement.addEventListener('mouseleave', function () { cg.classList.remove('on'); });
+  }
 
   /* 첫 화면 한 줄: 올린 것이 바뀌어요 */
   var rot = document.querySelector('.rot');
