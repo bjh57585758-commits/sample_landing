@@ -459,6 +459,36 @@ p{margin:0}
 .h2-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
 .h2-offer{justify-content:center}
 @media (max-width:600px){.h2-btns .btn{flex:1 1 100%}.h2-sub{font-size:15.5px}}
+
+/* ===== v12 푸터 (서브큐몰 구성 참고) ===== */
+.ft{background:#fff;border-top:1px solid var(--line);color:var(--sub);font-size:14.5px}
+.ft-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ft-top{border-bottom:1px solid var(--line)}
+.ft-row{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 24px}
+.ft-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.ft-logo svg{width:32px;height:32px}
+.ft-logo span{display:flex;flex-direction:column;line-height:1.2;font-size:18px;font-weight:700}
+.ft-logo small{font-size:12px;font-weight:500;color:var(--sub)}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.ft-links a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.ft-links a:hover{color:var(--orD)}
+.ft-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding-top:28px;padding-bottom:28px}
+.ft-name{display:block;font-size:15.5px;color:var(--ink);font-weight:700;margin-bottom:12px}
+.ft-biz dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.ft-biz dl div{display:flex;gap:0}
+.ft-biz dt{flex:0 0 auto;color:var(--ink);font-weight:500}
+.ft-biz dt::after{content:"";display:inline-block;width:1px;height:11px;margin:0 10px;background:#CFC6BC;vertical-align:0}
+.ft-biz dd{margin:0}
+.ft-cs-t{display:block;font-size:15.5px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.ft-tel{display:block;margin-bottom:12px;font-size:28px;font-weight:700;color:var(--orD);text-decoration:none;letter-spacing:-0.01em}
+.ft-cs-kk{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--kk);color:var(--kkInk);font-size:17px;font-weight:700;text-decoration:none}
+.ft-cs-kk svg{width:22px;height:22px}
+.ft-note{margin-top:10px}
+.ft-q{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.ft-q a,.ft-q button{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.ft-q a:hover,.ft-q button:hover{color:var(--orD)}
+.ft-copy{padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line);text-align:center;font-size:13.5px}
+@media (max-width:760px){.ft-body{grid-template-columns:1fr;gap:24px}.ft-links{gap:0 16px}}
 </style>
 </head>
 <body>
@@ -856,12 +886,32 @@ p{margin:0}
 
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <b>숯불이 · 고깃집 온라인 홍보 매니저</b>
-    <span>대표 변지혜 · 경남 김해<!-- TODO: 사업자등록번호 --></span>
-    <span>문의 <a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 채널 상담</a><!-- TODO: 개인정보처리방침 · 이용약관 링크 --></span>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-wrap ft-row">
+      <a class="ft-logo" href="#top" aria-label="숯불이 처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F26A21"/><path d="M16 5.5c.8 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.2 1.9-5.3 3.3-6.5-.1 2.2.9 3.6 2.3 3.8-.6-3.4.2-6.7.9-9.9z" fill="#fff"/></svg><span>숯불이<small>김해 고깃집 온라인 홍보 매니저</small></span></a>
+      <nav class="ft-links" aria-label="하단 메뉴">
+        <a href="#service">서비스 소개</a><a href="#howto">이용 안내</a><a href="#price">요금</a><a href="#faq">자주 묻는 질문</a><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">제휴 문의</a>
+      </nav>
+    </div>
   </div>
+  <div class="ft-wrap ft-body">
+    <div class="ft-biz">
+      <b class="ft-name">숯불이</b>
+      <dl>
+        <div><dt>대표자</dt><dd>변지혜</dd></div>
+        <div><dt>소재지</dt><dd>경상남도 김해시</dd></div>
+      </dl>
+    </div>
+    <div class="ft-cs">
+      <b class="ft-cs-t">고객센터</b>
+      <a class="ft-tel num" href="tel:010-5392-9486">010-5392-9486</a>
+      <a class="ft-cs-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카카오톡 채널 ‘숯불이’</a>
+      <p class="ft-note">카카오톡으로 남겨 주셔도 확인 후 답해 드려요. 먼저 전화로 영업하지는 않아요.</p>
+      <div class="ft-q"><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 문의</a><button type="button" data-act="openTrial">무료 체험 신청</button><a href="#faq">자주 묻는 질문</a></div>
+    </div>
+  </div>
+  <div class="ft-wrap ft-copy">© 2026 숯불이. All rights reserved.</div>
 </footer>
 
 <!-- 3. 퀵메뉴 (PC) -->
