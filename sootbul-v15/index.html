@@ -213,36 +213,6 @@ p{margin:0}
 .rep2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rep2 img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow);background:#F3EEE7}
 @media (max-width:600px){.rep2{grid-template-columns:1fr}.rep2 .k-img{display:none}.rep2 img{border-radius:18px}}
-/* 3. 사진 한 장 → 결과물 */
-.fan{margin-top:36px;display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,2.1fr);gap:22px;align-items:center}
-.fan-in{margin:0}
-.fan-bub{position:relative;background:#FEE500;border-radius:22px;padding:10px;box-shadow:var(--shadow)}
-.fan-bub img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
-.fan-vid{position:absolute;right:-14px;bottom:44px;width:38%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:4px solid #FEE500;box-shadow:0 10px 24px rgba(42,37,34,.25);background:#222}
-.fan-vid video,.fo-v video{width:100%;height:100%;object-fit:cover;display:block}
-.fan-vid i{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-style:normal;font-weight:700}
-.fan-bub p{margin:10px 6px 2px;font-size:17px;font-weight:700;color:#3C1E1E}
-.fan-in figcaption{margin-top:12px;font-size:15px;color:var(--sub)}
-.fan-in figcaption b{display:block;color:var(--ink);font-size:16.5px}
-.fan-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--or);font-size:14px;font-weight:700;text-align:center;line-height:1.3}
-.fan-arrow svg{width:64px;height:24px}
-.fan-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fo{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.fo-h{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;font-weight:700}
-.fo-h i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:11px;font-style:normal;font-weight:800}
-.fo>img{display:block;width:100%;height:150px;object-fit:cover;filter:saturate(1.15) brightness(1.05)}
-.fo-v{position:relative;display:block;height:150px;background:#222}
-.fo-v em{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
-.fo-b{padding:10px 12px 12px;margin-top:auto}
-.fo-b b{display:block;font-size:15px;line-height:1.35}
-.fo-b span{font-size:13px;color:var(--sub)}
-.fo-q{margin:4px 12px 0;padding:10px 12px;border-radius:12px;background:#F4F4F2;font-size:14px;line-height:1.45}
-.fo-q span{display:block;color:#F5A623;font-size:12px;letter-spacing:1px}
-.fo-a{margin:8px 12px 0 28px;padding:10px 12px;border-radius:12px;background:var(--orT);font-size:14px;line-height:1.45}
-.fan-also{margin-top:22px;text-align:center;font-size:15.5px;color:var(--sub)}
-.fan-also b{color:var(--ink);font-weight:600}
-@media (max-width:860px){.fan{grid-template-columns:1fr;gap:14px}.fan-in{max-width:340px;margin:0 auto}.fan-arrow{flex-direction:row}.fan-arrow svg{transform:rotate(90deg);width:40px}.fan-arrow br{display:none}}
-@media (max-width:600px){.fan-out{gap:10px}.fo>img,.fo-v{height:120px}.fo-b b{font-size:14px}.fo-q,.fo-a{font-size:13px}.fan-vid{right:-8px}}
 /* 7. 배달앱 리뷰 · 인스타 릴스 목업 */
 .ex3{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .mk-wrap{margin:0;display:flex;flex-direction:column;align-items:center}
@@ -825,45 +795,34 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 <section class="send band" id="service">
   <div class="wrap">
     <div class="send-head">
-      <span class="eyebrow">찍어서 보내기만 하세요</span>
-      <h2>사진 한 장이<br>한 달 치 홍보가 돼요.</h2>
-      <p class="lead">카톡으로 보내 주신 사진과 짧은 영상으로, 숯불이가 채널마다 맞게 만들어 올려요.</p>
+      <span class="eyebrow">사장님이 하실 일은 딱 하나</span>
+      <h2>찍어서 보내기만 하세요.<br>나머지는 저희가 해요.</h2>
+      <p class="lead">이런 것들을 매달 대신 만들고 올려 드려요.</p>
     </div>
-    <div class="fan">
-      <figure class="fan-in">
-        <div class="fan-bub">
-          <img src="/sootbul-v15/assets/owner-table-raw.jpg" width="820" height="1100" loading="lazy" alt="사장님이 휴대폰으로 찍은 상차림 사진">
-          <span class="fan-vid"><video src="/sootbul-v15/assets/grill-3s.mp4" muted loop playsinline preload="none" aria-label="불판 위에서 갈비를 굽는 3초 영상"></video><i>▶ 0:03</i></span>
-          <p>점심 한상 찍었어요!</p>
-        </div>
-        <figcaption><b>사장님이 보낸 것</b>사진 1장 + 굽는 영상 3초</figcaption>
-      </figure>
-      <div class="fan-arrow" aria-hidden="true"><span>숯불이가<br>만들어요</span><svg viewBox="0 0 64 24"><path d="M2 12h56M48 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="fan-out">
-        <article class="fo">
-          <div class="fo-h"><i style="background:#03A94E">N</i>네이버 플레이스 소식</div>
-          <img src="/sootbul-v15/assets/owner-table.jpg" width="900" height="1200" loading="lazy" alt="">
-          <div class="fo-b"><b>한돈 인삼삼겹 한상, 이렇게 차려드립니다</b><span>100g 13,000원 · 사진 보정</span></div>
-        </article>
-        <article class="fo">
-          <div class="fo-h"><i style="background:#FF6F0F">당</i>당근 동네 소식</div>
-          <img src="/sootbul-v15/assets/owner-table.jpg" width="900" height="1200" loading="lazy" alt="" style="object-position:50% 75%">
-          <div class="fo-b"><b>오늘 점심도 한상 가득 차려 둘게요</b><span>동네 이웃에게 바로 노출</span></div>
-        </article>
-        <article class="fo fo-reel">
-          <div class="fo-h"><i style="background:#D62976">릴</i>인스타 릴스 15초</div>
-          <span class="fo-v"><video src="/sootbul-v15/assets/grill-3s.mp4" muted loop playsinline preload="none" aria-label="굽는 장면으로 만든 릴스 예시"></video><em>지글지글, 숯불 직화</em></span>
-          <div class="fo-b"><b>굽는 장면에 자막·음악</b><span>월 4개</span></div>
-        </article>
-        <article class="fo fo-rv">
-          <div class="fo-h"><i style="background:#F5A623">★</i>리뷰 답글 매일</div>
-          <div class="fo-q"><span>★★★★★</span>고기 질이 좋아요. 또 올게요!</div>
-          <div class="fo-a">맛있게 드셔 주셔서 감사합니다. 다음에도 좋은 고기로 기다릴게요!</div>
-          <div class="fo-b"><b>초안은 카톡으로 먼저</b><span>'좋아요' 답장하면 등록</span></div>
-        </article>
-      </div>
+  </div>
+  <div class="marquee">
+    <div class="mtrack">
+      <span class="pchip"><span class="ic" style="background:#03A94E">N</span>플레이스 소식</span>
+      <span class="pchip tl"><span class="ic" style="background:#FF6F0F">당</span>당근 소식</span>
+      <span class="pchip"><img class="th" src="/sootbul/assets/reel-poster.jpg" alt="">릴스 15초</span>
+      <span class="pchip tr"><img class="th" src="/sootbul/assets/lunch.jpg" alt="">사진 보정</span>
+      <span class="pchip"><span class="ic" style="background:#F5A623">★</span>리뷰 답글 <small>매일</small></span>
+      <span class="pchip tl"><span class="ic" style="background:#2AC1BC">배</span>배달앱 답글</span>
+      <span class="pchip"><span class="ic" style="background:#FEE500;color:#3C1E1E">톡</span>카톡 초안 확인</span>
+      <span class="pchip tr"><span class="ic" style="background:#2A2522">月</span>월말 리포트</span>
+      <span class="pchip"><span class="ic" style="background:#8A817A">휴</span>휴무 공지 <small>즉시</small></span>
+      <span aria-hidden="true" style="display:contents">
+      <span class="pchip"><span class="ic" style="background:#03A94E">N</span>플레이스 소식</span>
+      <span class="pchip tl"><span class="ic" style="background:#FF6F0F">당</span>당근 소식</span>
+      <span class="pchip"><img class="th" src="/sootbul/assets/reel-poster.jpg" alt="">릴스 15초</span>
+      <span class="pchip tr"><img class="th" src="/sootbul/assets/lunch.jpg" alt="">사진 보정</span>
+      <span class="pchip"><span class="ic" style="background:#F5A623">★</span>리뷰 답글 <small>매일</small></span>
+      <span class="pchip tl"><span class="ic" style="background:#2AC1BC">배</span>배달앱 답글</span>
+      <span class="pchip"><span class="ic" style="background:#FEE500;color:#3C1E1E">톡</span>카톡 초안 확인</span>
+      <span class="pchip tr"><span class="ic" style="background:#2A2522">月</span>월말 리포트</span>
+      <span class="pchip"><span class="ic" style="background:#8A817A">휴</span>휴무 공지 <small>즉시</small></span>
+      </span>
     </div>
-    <p class="fan-also">이 밖에도 <b>배달앱 리뷰 답글</b> · <b>휴무 공지(즉시)</b> · <b>월말 카톡 리포트</b>까지 맡아요. <span class="small">예시 화면</span></p>
   </div>
 </section>
 
@@ -1429,9 +1388,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     if (still.matches) vids.forEach(function (v) { v.setAttribute('controls', ''); });
   })();
 
-  /* 3. 사진 한 장 → 결과물: 보일 때만 영상 재생 */
+  /* 릴스 목업: 보일 때만 영상 재생 */
   (function () {
-    var vs = [].slice.call(document.querySelectorAll('.fan video, .ig video'));
+    var vs = [].slice.call(document.querySelectorAll('.ig video'));
     if (!vs.length || !('IntersectionObserver' in window)) return;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var io3 = new IntersectionObserver(function (es) {
