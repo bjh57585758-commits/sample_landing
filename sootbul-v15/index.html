@@ -153,6 +153,24 @@ p{margin:0}
 .fit-ok{margin-top:14px;padding:16px;border-radius:14px;background:var(--orT);display:flex;flex-direction:column;gap:12px}
 .fit-ok b{font-size:17px}
 .fit-ok .btn{min-height:52px;font-size:17px}
+/* 우리 가게도 해당될까요? — 눈에 띄게, 누르고 싶게 */
+.fit-q{background:linear-gradient(160deg,#FFF5EE 0%,#FFE4D2 100%);border:2px solid #FFC4A0;box-shadow:0 18px 40px rgba(242,106,33,.16)}
+.fit-tag{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:var(--or);color:#fff;font-size:13px;font-weight:700}
+.fit-q h3{font-size:21px}
+.fit-q .check{border:1.5px solid #FFD3B8;background:#fff;box-shadow:0 2px 0 rgba(242,106,33,.12);font-weight:500}
+.fit-q .check:hover{border-color:var(--or);transform:translateY(-1px)}
+.fit-q .check .bx{flex-basis:28px;height:28px;border-radius:8px;border-color:var(--or)}
+.fit-q .check:has(input:checked){background:var(--or);border-color:var(--or);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(242,106,33,.3)}
+.fit-q .check:has(input:checked) .bx{background:#fff;border-color:#fff}
+.fit-q .check:has(input:checked) .bx svg path{stroke:var(--or)}
+.fit-q .checks:not(:has(input:checked)) .check:first-child .bx{animation:fitPulse 1.6s ease-in-out infinite}
+@keyframes fitPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,106,33,.45)}50%{box-shadow:0 0 0 7px rgba(242,106,33,0)}}
+.fit-meter{margin-top:14px;height:8px;border-radius:4px;background:rgba(242,106,33,.15);overflow:hidden}
+.fit-meter i{display:block;height:100%;width:0;border-radius:4px;background:var(--or);transition:width .3s ease}
+.fit-q .fit-hint{margin-top:8px;color:#9A3A0B;font-weight:600}
+.fit-q .fit-ok{background:#fff}
+@media (prefers-reduced-motion:reduce){.fit-q .checks .check .bx{animation:none!important}.fit-q .check:hover{transform:none}}
+
 
 /* 6. 9곳 → 1곳 (검정 구역 1) */
 .dark{background:var(--dark);color:#fff}
@@ -209,6 +227,78 @@ p{margin:0}
 .hbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .next{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--orT);font-size:15px}
 
+.rep-wrap:has(.rep2){grid-template-columns:1fr;gap:20px}
+.rep2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rep2 img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow);background:#F3EEE7}
+@media (max-width:600px){.rep2{grid-template-columns:1fr}.rep2 .k-img{display:none}.rep2 img{border-radius:18px}}
+/* 7. 배달앱 리뷰 · 인스타 릴스 목업 */
+.ex3{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.mk-wrap{margin:0;display:flex;flex-direction:column;align-items:center}
+.mk-wrap figcaption{margin-top:14px;max-width:360px;font-size:15px;color:var(--sub);text-align:center}
+.mk-wrap figcaption b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
+.bm,.ig{width:100%;max-width:340px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 8px #1F1B19,0 24px 50px rgba(42,37,34,.25)}
+.bm{background:#F6F6F6;color:#111;font-size:14px}
+.bm-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;background:#fff;font-size:16px}
+.bm-top span{width:16px;font-size:22px;line-height:1}
+.bm-store{padding:10px 16px;background:#fff;border-top:1px solid #eee;font-weight:700}
+.bm-store small{margin-left:6px;padding:2px 7px;border-radius:6px;background:#E6F8F7;color:#1B9C97;font-size:11.5px;font-weight:700}
+.bm-rv{margin-top:8px;padding:14px 16px 16px;background:#fff}
+.bm-who{display:flex;gap:10px;align-items:center}
+.bm-who i{width:34px;height:34px;border-radius:50%;background:#E9ECEF;display:grid;place-items:center;font-style:normal;font-weight:700;color:#868E96}
+.bm-who b{display:block;font-size:14px}
+.bm-st{color:#FFC107;font-size:13px;letter-spacing:1px;margin-right:6px}
+.bm-who small{color:#999;font-size:12px}
+.bm-rv>img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin-top:10px}
+.bm-rv>p{margin-top:10px;line-height:1.55}
+.bm-menu{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bm-menu span{padding:3px 8px;border-radius:6px;border:1px solid #E5E5E5;color:#555;font-size:12px}
+.bm-boss{margin-top:12px;padding:12px 13px;border-radius:10px;background:#F4F5F7;line-height:1.55}
+.bm-boss b{display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:5px;background:#2AC1BC;color:#fff;font-size:11.5px}
+.ig{position:relative;aspect-ratio:9/16;background:#111;color:#fff}
+.ig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 62%,rgba(0,0,0,.6));pointer-events:none}
+.ig>div{position:absolute;z-index:1}
+.ig svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ig-top{left:16px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.ig-side{right:10px;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:16px;font-size:12.5px;font-weight:600}
+.ig-side span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ig-side .dots{font-size:18px;letter-spacing:1px}
+.ig-bot{left:14px;right:60px;bottom:20px;font-size:13.5px;line-height:1.45}
+.ig-acc{display:flex;align-items:center;gap:8px;font-weight:700}
+.ig-acc img{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff}
+.ig-acc em{font-style:normal;padding:2px 9px;border:1px solid rgba(255,255,255,.8);border-radius:7px;font-size:12px}
+.ig-bot p{margin-top:6px}
+.ig-bot small{opacity:.85}
+.ig-bar{left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3)}
+.ig-bar i{display:block;height:100%;width:38%;background:#fff}
+@media (max-width:760px){.ex3{grid-template-columns:1fr;gap:34px}}
+/* 9. 작업물: 실제 화면 목업 */
+.work.wk{overflow:visible;align-items:center;padding:8px 0 4px}
+.scrn{width:100%;max-width:300px;border-radius:28px;overflow:hidden;background:#fff;color:#111;font-size:13.5px;box-shadow:0 0 0 7px #1F1B19,0 20px 44px rgba(42,37,34,.22)}
+.scrn svg{width:22px;height:22px;fill:none;stroke:#222;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.work.wk .wb{text-align:center;padding:18px 8px 0}
+.np-hd{padding:16px 16px 8px}.np-hd b{display:block;font-size:17px}.np-hd small{color:#888}
+.np-tab{display:flex;justify-content:space-around;border-bottom:1px solid #eee;font-size:13.5px;color:#777}
+.np-tab span{padding:9px 0}.np-tab .on{color:#111;font-weight:700;box-shadow:inset 0 -2px #03C75A}
+.np-post{padding:12px 16px 14px}.np-post small{color:#03A94E;font-weight:700;font-size:12px}
+.np-post img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin:8px 0 10px}
+.np-post>b{display:block;font-size:15px}.np-post p{margin-top:4px;color:#444;line-height:1.5}
+.np-ft{display:flex;gap:16px;margin-top:10px;color:#555;font-size:12.5px}.np-ft span{display:flex;align-items:center;gap:4px}.np-ft svg{width:18px;height:18px}
+.np-cal{margin:8px 0 10px;height:150px;border-radius:10px;background:#F3F8F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.np-cal b{font-size:30px;color:#03A94E;letter-spacing:-.02em}.np-cal span{color:#555}
+.dg-hd{display:flex;align-items:center;gap:10px;padding:16px 14px 12px}
+.dg-hd img{width:40px;height:40px;border-radius:50%}.dg-hd b{display:block;font-size:15px}.dg-hd small{color:#888;font-size:12px}
+.dg-hd>span{margin-left:auto;padding:6px 10px;border-radius:7px;background:#FF6F0F;color:#fff;font-size:12px;font-weight:700}
+.dg-img{display:block;width:100%;height:170px;object-fit:cover}
+.dg-b{padding:12px 14px}.dg-b b{display:block;font-size:15.5px}.dg-b p{margin-top:4px;color:#444;line-height:1.5}.dg-b small{display:block;margin-top:8px;color:#999;font-size:12px}
+.dg-ft{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 14px;border-top:1px solid #f0f0f0;color:#555;font-size:12.5px}
+.dg-ft span{display:flex;align-items:center;gap:4px}.dg-ft svg{width:18px;height:18px}
+.dg-chat{padding:7px 14px;border-radius:7px;background:#FF6F0F;color:#fff!important;font-weight:700}
+.igf-hd{display:flex;align-items:center;gap:8px;padding:12px}
+.igf-hd img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #D62976}.igf-hd span{margin-left:auto;font-weight:700}
+.igf-img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(1.15) brightness(1.05)}
+.igf-ic{display:flex;justify-content:space-between;padding:10px 12px 4px}.igf-ic>span{display:flex;gap:14px}
+.igf-b{padding:2px 12px 14px;line-height:1.5}.igf-b p{margin-top:2px}.igf-b small{color:#888}
 /* 9. 작업물 카드 */
 .works-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .wnav{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -343,7 +433,7 @@ p{margin:0}
 @media (max-width:600px){
   body{padding-bottom:72px}
   .kfloat{display:none}
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.2fr 1.3fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(42,37,34,.08)}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(42,37,34,.08)}
   .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.2;color:var(--ink);text-decoration:none;cursor:pointer}
   .mbar svg{width:22px;height:22px;stroke:#8A817A}
   .mbar .m-kk{background:var(--kk);color:var(--kkInk)}
@@ -474,7 +564,7 @@ p{margin:0}
 .ft-top{border-bottom:1px solid var(--line)}
 .ft-row{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 24px}
 .ft-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.ft-logo svg{width:32px;height:32px}
+.ft-logo svg,.ft-logo img{width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px rgba(42,37,34,.08)}
 .ft-logo span{display:flex;flex-direction:column;line-height:1.2;font-size:18px;font-weight:700}
 .ft-logo small{font-size:12px;font-weight:500;color:var(--sub)}
 .ft-links{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -572,6 +662,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 .nav a.on{color:var(--ink)}
 .nav a::after{height:2px;background:var(--ink)}
 .hdr-cta{background:var(--ink)}
+.hdr-cta.btn-kk{background:var(--kk);color:var(--kkInk)}
 /* 첫 화면 */
 .hero4{position:relative;padding:clamp(40px,6vw,88px) 0 clamp(56px,7vw,104px);overflow:hidden}
 
@@ -632,6 +723,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 @media (prefers-reduced-motion:reduce){.intro::before,.intro::after,.hero4::after{animation:none}}
 .iv{position:relative;margin:0 auto;width:min(100%,calc((100vh - 112px - 96px) * 16 / 9));width:min(100%,calc((100svh - 112px - 96px) * 16 / 9));aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#111}
 .iv video{width:100%;height:100%;object-fit:cover;display:block}
+/* 시작 암전: 검은 화면에서 사장님이 서서히 등장 */
+.iv-fade{display:none}
+.js .iv-fade{display:block;position:absolute;inset:0;z-index:3;background:#000;pointer-events:none;opacity:1;transition:opacity 1.6s cubic-bezier(.4,0,.2,1) .3s}
+.js .iv-fade.lit{opacity:0}
+@media (prefers-reduced-motion:reduce){.js .iv-fade{display:none}}
 .iv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 26%,transparent 62%,rgba(0,0,0,.65) 100%);pointer-events:none}
 .iv-top{position:absolute;z-index:1;left:24px;right:24px;top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#fff}
 .iv-rec{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.45);font-size:12px;font-weight:700;letter-spacing:.08em}
@@ -659,7 +755,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F26A21"/><path d="M16 5.5c.8 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.2 1.9-5.3 3.3-6.5-.1 2.2.9 3.6 2.3 3.8-.6-3.4.2-6.7.9-9.9z" fill="#fff"/><path d="M16 15.5c.4 1.7 2.6 2.7 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.5.9-2.4 1.6-3-.1.9.3 1.5.8 1.6-.2-1.3 0-2.4.2-3.6z" fill="#F26A21"/></svg>
       <span class="brand-name"><b>숯불이</b><span>김해 고깃집 온라인 홍보 매니저</span></span>
     </a>
-    <button type="button" class="btn btn-or hdr-cta" data-act="openTrial" accesskey="0" title="한 달 무료 체험 신청 (단축키 Alt+0)">한 달 무료 체험</button>
+    <a accesskey="0" title="카카오톡으로 상담하기 (단축키 Alt+0)" class="btn btn-kk hdr-cta" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
   </div>
   <nav class="nav" aria-label="페이지 메뉴">
     <a href="#service" accesskey="1" title="서비스 (단축키 Alt+1)">서비스</a>
@@ -681,6 +777,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <p class="iv-sub" id="ivSub">“사진 한 장 보냈더니요, 플레이스랑 당근에 벌써 다 올라가 있더라고요.”</p>
       <button type="button" class="iv-snd" id="ivSnd" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg><span>소리 켜기</span></button>
       <span class="iv-ai">AI로 만든 예시 장면</span>
+      <span class="iv-fade" id="ivFade" aria-hidden="true"></span>
     </div>
     <a class="iv-next" href="#main-hero">숯불이가 하는 일 보기<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
@@ -694,8 +791,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <h1>홍보는 맡기고,<br>장사에만 집중하세요.</h1>
       <p class="h4-sub">사진 한 장만 보내 주세요. 네이버 플레이스·당근 소식과 리뷰 답글까지 숯불이가 대신 올려요.</p>
       <div class="h4-btns">
-        <button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 시작하기</button>
-        <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 물어보기</a>
+        <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a>
       </div>
       <dl class="h4-stats">
         <div><dt>소식 글</dt><dd><span data-count="8">8</span>건<small>/월</small></dd></div>
@@ -755,9 +851,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     <h2>이런 가게를 위해 만들었어요</h2>
     <div class="fit rv-group">
       <div class="card">
-        <div class="area" aria-hidden="true">
-          <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice"><path d="M-10 78C40 60 70 92 120 70S210 30 310 52V120H-10z" fill="#EDE6DC"/><path d="M-10 40C50 30 90 56 150 40S240 10 310 22" fill="none" stroke="#E2D9CD" stroke-width="10" stroke-linecap="round"/><g><circle cx="92" cy="58" r="9" fill="#F26A21"/><circle cx="92" cy="58" r="3.5" fill="#fff"/><text x="92" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#2A2522" font-family="Noto Sans KR, sans-serif">장유</text></g><g><circle cx="206" cy="40" r="9" fill="#F26A21"/><circle cx="206" cy="40" r="3.5" fill="#fff"/><text x="206" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#2A2522" font-family="Noto Sans KR, sans-serif">내외동</text></g></svg>
-        </div>
         <h3>이런 가게</h3>
         <ul class="ticks">
           <li>김해 장유·내외동 숯불 고깃집</li>
@@ -765,7 +858,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
           <li>홍보 담당 직원 없음</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card fit-q">
+        <span class="fit-tag">30초 자가진단</span>
         <h3>우리 가게도 해당될까요?</h3>
         <div class="checks" id="fitChecks">
           <label class="check"><input type="checkbox"><span class="bx"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>장사 내내 불 앞이라 홍보할 틈이 없어요</label>
@@ -773,13 +867,14 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
           <label class="check"><input type="checkbox"><span class="bx"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>리뷰 답글을 못 단 지 오래됐어요</label>
           <label class="check"><input type="checkbox"><span class="bx"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>체험단·영업 전화에 돈만 나간 적 있어요</label>
         </div>
-        <p class="fit-hint" id="fitHint" aria-live="polite">해당되는 걸 눌러 보세요</p>
-        <div class="fit-ok" id="fitOk" hidden><b>딱 맞아요. 한 달 무료로 맡겨 보세요.</b><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료 체험 신청</button></div>
+        <div class="fit-meter" aria-hidden="true"><i id="fitBar"></i></div>
+        <p class="fit-hint" id="fitHint" aria-live="polite">해당되는 걸 눌러 보세요 · 2개 이상이면 딱 맞아요</p>
+        <div class="fit-ok" id="fitOk" hidden><b>딱 맞아요. 카톡으로 상담하고 한 달 무료로 맡겨 보세요.</b><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하기</a></div>
       </div>
       <div class="card">
         <h3>이런 경우엔 안 맞을 수 있어요</h3>
         <ul class="ticks no">
-          <li>상위 노출 보장이 꼭 필요한 경우 <a href="#faq-rank" class="small">왜요?</a></li>
+          <li>네이버 검색 상위 노출 보장이 꼭 필요한 경우 <a href="#faq-rank" class="small">왜요?</a></li>
           <li>유료 광고 운영까지 맡기고 싶은 경우 (별도 상담)</li>
           <li>사진을 전혀 보내기 어려운 경우</li>
         </ul>
@@ -809,7 +904,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <div class="kk-dest">
         <svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>
         <b>카카오톡 채널 하나</b>
-        <span>사진 보내고, 좋아요 누르고, 끝</span>
+        <span>사진 보내고, ‘좋아요’ 답장하면 끝</span>
       </div>
     </div>
     <div class="legend"><span><i style="background:#fff"></i>올리기·답글까지 저희가 관리</span><span><i style="border:1px dashed #8A817A"></i>가게 정보 정리만 (요청 시)</span></div>
@@ -828,22 +923,34 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <div class="card"><div class="big num"><span data-count="1">1</span>장<small>/월</small></div><h3>카톡 리포트</h3><ul><li>조회수·전화·길찾기</li><li>다음 달 제안</li></ul></div>
     </div>
 
-    <div class="ex2 rv-group">
-      <div class="card ex">
-        <div class="exh" style="background:#FFF6E0;color:#9A6400"><span>리뷰 답글 · 배달앱 포함</span><span>예시</span></div>
-        <div class="exb review">
-          <div><span class="stars" aria-label="별점 5점 만점에 4점">★★★★☆</span><p>주말이라 기다림이 좀 길었어요. 고기는 정말 맛있었어요.</p></div>
-          <p class="reply">멀리서 와 주셨는데 기다리게 해서 죄송합니다. 주말엔 미리 연락 주시면 자리 준비해 둘게요. — 사장님 드림</p>
-          <p class="small">답글 초안을 매일 미리 써 두고, ‘좋아요’를 누르시면 올려요.</p>
+    <div class="ex3">
+      <figure class="mk-wrap">
+        <div class="bm" role="img" aria-label="배달앱 리뷰와 사장님 답글 예시 화면">
+          <div class="bm-top"><span>‹</span><b>리뷰 관리</b><span></span></div>
+          <div class="bm-store">숯불이네 고깃집 <small>배달·포장</small></div>
+          <div class="bm-rv">
+            <div class="bm-who"><i>고</i><div><b>고기진심**</b><span class="bm-st">★★★★★</span><small>어제</small></div></div>
+            <p>포장해서 집에서 먹었는데 고기가 두툼하고 냄새가 하나도 없어요. 계란찜까지 서비스로 주셔서 감동!</p>
+            <div class="bm-menu"><span>한돈 인삼삼겹 2인 세트</span><span>계란찜</span></div>
+            <div class="bm-boss"><b>사장님</b><p>포장으로도 맛있게 드셨다니 다행이에요. 두툼한 삼겹은 저희가 매일 아침 직접 손질해요. 다음엔 매장에서 숯불로도 꼭 드셔 보세요!</p></div>
+          </div>
         </div>
-      </div>
-      <div class="card ex">
-        <div class="exh" style="background:#FCEAF3;color:#B0306E"><span>인스타그램 · 15초 릴스</span><span>예시</span></div>
-        <div class="exb" style="display:flex;gap:16px;align-items:center">
-          <img src="/sootbul/assets/reel-poster.jpg" alt="한우소달구지 숏폼 영상의 한 장면: 접시에 담긴 돼지왕갈비" style="width:110px;height:170px;object-fit:cover;border-radius:14px;flex:0 0 110px">
-          <div><b style="font-size:17px;font-weight:600">찍을 장면만 알려 드려요</b><p class="sub" style="margin-top:6px">3초씩만 찍어 보내 주시면 자막·음악을 넣어 편집하고 인스타그램에 올려요.</p></div>
+        <figcaption><b>배달앱·플레이스 리뷰 답글, 매일</b>초안을 카톡으로 먼저 보내 드리고, '좋아요'라고 답하시면 올려요. <span class="small">예시 화면</span></figcaption>
+      </figure>
+      <figure class="mk-wrap">
+        <div class="ig" role="img" aria-label="인스타그램 릴스 예시 화면">
+          <video src="/sootbul/assets/shortform.mp4" poster="/sootbul/assets/reel-poster.jpg" muted loop playsinline preload="none"></video>
+          <div class="ig-top"><b>릴스</b><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="4"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <div class="ig-side"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>1,024</span><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zM20 20l-3-3"/></svg>38</span><span><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><span class="dots">···</span></div>
+          <div class="ig-bot">
+            <div class="ig-acc"><img src="/sootbul-v15/assets/logo-mark.png" alt="">sootbul_meat <em>팔로우</em></div>
+            <p>한우모둠·돼지왕갈비, 숯불 위에서 지글지글</p>
+            <small>♪ 오리지널 오디오</small>
+          </div>
+          <div class="ig-bar" aria-hidden="true"><i></i></div>
         </div>
-      </div>
+        <figcaption><b>인스타그램 15초 릴스, 월 4개</b>3초씩 찍어 보내 주시면 자막·음악을 넣어 편집하고 올려요. <span class="small">예시 화면</span></figcaption>
+      </figure>
     </div>
 
     <div class="rep-wrap">
@@ -852,23 +959,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
         <h3>월말 리포트는 카톡 이미지 한 장으로</h3>
         <p>긴 보고서 없이, 이번 달 한 일과 손님 반응을 한 장에 담아 카톡으로 보내 드려요.</p>
       </div>
-      <div class="rep" role="group" aria-label="예시 리포트">
-        <div class="rep-top"><div><b>숯불이네 고깃집 · 11월 리포트</b><div class="small">2026.11.01 ~ 11.30</div></div><span class="badge-ex">예시 리포트</span></div>
-        <div class="kpi">
-          <div><span>플레이스 조회수</span><b class="num"><span data-count="2480">2,480</span>회</b><br><em>▲<span data-count="18">18</span>% 지난달보다</em></div>
-          <div><span>전화·길찾기</span><b class="num"><span data-count="146">146</span>건</b><br><em>▲<span data-count="12">12</span>% 지난달보다</em></div>
-          <div><span>올린 글·영상</span><b class="num"><span data-count="12">12</span>건</b><br><span>소식 8 · 숏폼 4</span></div>
-          <div><span>새 리뷰 / 답글</span><b class="num"><span data-count="23">23</span> / <span data-count="23">23</span>건</b><br><em>답글 <span data-count="100">100</span>%</em></div>
-        </div>
-        <div class="hbars bars">
-          <div class="small" style="margin-bottom:2px">주차별 조회수 · 막대를 누르면 그 주에 한 일이 보여요</div>
-          <button type="button" class="hbar" data-week="0" data-days="11.01 ~ 11.07" data-did="소식 2 · 숏폼 1 · 답글 5" aria-pressed="false"><span>1주</span><span class="tr"><i style="--w:60%"></i></span><span data-count="480">480</span></button>
-          <button type="button" class="hbar" data-week="1" data-days="11.08 ~ 11.14" data-did="소식 2 · 숏폼 1 · 답글 7" aria-pressed="false"><span>2주</span><span class="tr"><i style="--w:70%"></i></span><span data-count="560">560</span></button>
-          <button type="button" class="hbar" data-week="2" data-days="11.15 ~ 11.21" data-did="소식 2 · 숏폼 1 · 답글 5" aria-pressed="false"><span>3주</span><span class="tr"><i style="--w:80%"></i></span><span data-count="640">640</span></button>
-          <button type="button" class="hbar last" data-week="3" data-days="11.22 ~ 11.30" data-did="소식 2 · 숏폼 1 · 답글 6" aria-pressed="true"><span>4주</span><span class="tr"><i style="--w:100%"></i></span><span data-count="800">800</span></button>
-          <p class="weekdid" id="weekDid" aria-live="polite"><b>4주 (11.22 ~ 11.30)</b> 소식 2 · 숏폼 1 · 답글 6 완료</p>
-        </div>
-        <p class="next"><b>다음 달 제안</b> · 연말 단체 예약 소식을 2주 앞당겨 올려요.</p>
+      <div class="rep2">
+        <img class="r-img" src="/sootbul-v15/assets/report-sample.jpg" width="1080" height="1350" loading="lazy" alt="예시 리포트: 숯불이네 고깃집 11월. 네이버 플레이스 조회 2,480회(지난달보다 18% 증가), 전화·길찾기 146건, 올린 글·영상 12건, 리뷰 답글 23건 중 23건, 주차별 조회수 480·560·640·800회, 12월 제안: 연말 단체 예약 소식을 2주 앞당겨 올려요.">
+        <img class="k-img" src="/sootbul-v15/assets/report-kakao.jpg" width="1080" height="1350" loading="lazy" alt="숯불이 카카오톡 채널로 리포트 이미지가 도착하고 사장님이 답장하는 화면">
       </div>
     </div>
   </div>
@@ -879,36 +972,42 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   <div class="wrap">
     <div class="works-head">
       <div><span class="eyebrow">작업물 예시</span><h2>이렇게 만들어 올려 드려요</h2></div>
-      <div class="wnav"><button type="button" data-act="wPrev" aria-label="이전 작업물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="wCount" aria-live="polite">1 / 5</span><button type="button" data-act="wNext" aria-label="다음 작업물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="wnav"><button type="button" data-act="wPrev" aria-label="이전 작업물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="wCount" aria-live="polite">1 / 4</span><button type="button" data-act="wNext" aria-label="다음 작업물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A2522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
-    <div class="works" id="works" tabindex="0" aria-label="작업물 예시 5개, 옆으로 넘겨 보세요">
-      <article class="card work">
-        <div class="wh" style="background:#FCEAF3;color:#B0306E"><span>인스타 릴스 · 15초</span><span>예시</span></div>
-        <div class="media" data-video>
-          <video src="/sootbul/assets/shortform.mp4" poster="/sootbul/assets/reel-poster.jpg" muted playsinline loop preload="none" aria-label="한우소달구지 15초 숏폼 영상"></video>
-          <button type="button" class="play" aria-label="영상 미리보기 재생"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2A2522"/></svg></button>
+    <div class="works" id="works" tabindex="0" aria-label="작업물 예시 4개, 옆으로 넘겨 보세요">
+      <article class="work wk">
+        <div class="scrn np" role="img" aria-label="네이버 플레이스 소식 예시 화면">
+          <div class="np-hd"><b>숯불이네 고깃집</b><small>고기구이 · 내외동</small></div>
+          <div class="np-tab"><span>홈</span><span class="on">소식</span><span>메뉴</span><span>리뷰</span><span>사진</span></div>
+          <div class="np-post"><small>12.07 · 새 소식</small><img src="/sootbul/assets/hanwoo.jpg" alt="" loading="lazy"><b>[오늘 들어온 고기] 한우 모듬</b><p>등심, 업진, 갈비살. 오늘 아침 들어온 부위로 모듬을 준비했어요.</p><div class="np-ft"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>12</span><span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zM20 20l-3-3"/></svg>3</span></div></div>
         </div>
-        <div class="wb"><b>한우모둠·돼지왕갈비, 3초 컷 5개</b><p>사장님이 찍은 짧은 영상에 자막·음악을 입혀 올려요.</p></div>
+        <div class="wb"><b>네이버 플레이스 소식</b><p>오늘 들어온 부위를 사진과 함께 소개해요. 월 4건</p></div>
       </article>
-      <article class="card work">
-        <div class="wh" style="background:#E8F8EF;color:#03A94E"><span>네이버 플레이스 · 소식</span><span>예시</span></div>
-        <div class="media"><img src="/sootbul/assets/hanwoo.jpg" alt="오늘 들어온 한우 모듬" loading="lazy"></div>
-        <div class="wb"><b>[오늘 들어온 고기] 한우 모듬</b><p>등심, 업진, 갈비살. 오늘 들어온 부위를 사진과 함께 소개해요.</p></div>
+      <article class="work wk">
+        <div class="scrn dg" role="img" aria-label="당근 비즈프로필 소식 예시 화면">
+          <div class="dg-hd"><img src="/sootbul-v15/assets/logo-mark.png" alt=""><div><b>숯불이네 고깃집</b><small>내외동 · 단골 128명</small></div><span>단골 맺기</span></div>
+          <img class="dg-img" src="/sootbul/assets/lunch.jpg" alt="" loading="lazy">
+          <div class="dg-b"><b>이웃님들, 평일 점심특선 시작해요</b><p>점심특선 13,000원. 11시 30분부터 2시까지예요.</p><small>소식 · 방금 전 · 조회 214</small></div>
+          <div class="dg-ft"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>관심 9</span><span class="dg-chat">채팅하기</span></div>
+        </div>
+        <div class="wb"><b>당근 비즈프로필 소식</b><p>동네 이웃에게 바로 보이는 소식이에요. 월 4건</p></div>
       </article>
-      <article class="card work">
-        <div class="wh" style="background:#FFF0E5;color:#D45A00"><span>당근 비즈프로필 · 소식</span><span>예시</span></div>
-        <div class="media"><img src="/sootbul/assets/lunch.jpg" alt="점심특선 갈비 솥밥 상차림" loading="lazy"></div>
-        <div class="wb"><b>이웃님들, 평일 점심특선 시작해요</b><p>점심특선 13,000원. 11시 30분부터 2시까지예요.</p></div>
+      <article class="work wk">
+        <div class="scrn igf" role="img" aria-label="인스타그램 게시물 예시 화면">
+          <div class="igf-hd"><img src="/sootbul-v15/assets/logo-mark.png" alt=""><b>sootbul_meat</b><span>···</span></div>
+          <img class="igf-img" src="/sootbul-v15/assets/owner-table.jpg" alt="" loading="lazy">
+          <div class="igf-ic"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12zM20 20l-3-3"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+          <div class="igf-b"><b>좋아요 248개</b><p><b>sootbul_meat</b> 한돈 인삼삼겹 한상, 이렇게 차려드립니다. 계란찜·김치전까지 함께 나가요.</p><small>댓글 12개 모두 보기</small></div>
+        </div>
+        <div class="wb"><b>인스타그램 게시물</b><p>보정한 사진에 글을 붙여 피드에 올려요.</p></div>
       </article>
-      <article class="card work">
-        <div class="wh" style="background:#FFF6E0;color:#9A6400"><span>리뷰 답글 · 배달앱 포함</span><span>예시</span></div>
-        <div class="media"><div class="revbox"><span class="stars" aria-label="별점 5점 만점에 5점">★★★★★</span><b style="font-size:16px;font-weight:600">“고기 질이 좋아요”</b><p class="sub" style="font-size:15px">→ 맛있게 드셔 주셔서 감사합니다. 또 들러 주세요!</p></div></div>
-        <div class="wb"><b>새 리뷰 답글</b><p>매일 초안을 써 두고, 확인 후 올려요.</p></div>
-      </article>
-      <article class="card work">
-        <div class="wh" style="background:#EEF1F4;color:#46525C"><span>월말 카톡 리포트</span><span>예시</span></div>
-        <div class="media"><div class="revbox" style="background:#F4F4F2"><b class="num" style="font-size:26px">소식 8 · 숏폼 4</b><p class="sub">답글 100% · 조회수 ▲18%</p></div></div>
-        <div class="wb"><b>11월 리포트 한 장</b><p>이번 달 한 일과 손님 반응을 카톡 이미지 한 장으로 보내 드려요.</p></div>
+      <article class="work wk">
+        <div class="scrn np" role="img" aria-label="휴무 공지 예시 화면">
+          <div class="np-hd"><b>숯불이네 고깃집</b><small>고기구이 · 내외동</small></div>
+          <div class="np-tab"><span>홈</span><span class="on">소식</span><span>메뉴</span><span>리뷰</span><span>사진</span></div>
+          <div class="np-post np-notice"><small>12.07 · 공지</small><div class="np-cal"><b>12월 23일</b><span>화요일 하루 쉬어요</span></div><b>[휴무 안내] 12월 23일(화) 휴무</b><p>정기 휴무로 하루 쉬어 갑니다. 24일 수요일부터 정상 영업해요. 단체 예약은 카톡으로 남겨 주세요.</p></div>
+        </div>
+        <div class="wb"><b>휴무·임시 공지</b><p>"내일 휴무" 한 줄만 보내 주시면 바로 올려요.</p></div>
       </article>
     </div>
   </div>
@@ -948,22 +1047,19 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
         <div class="step-top"><span class="step-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="time">약 10분</span></div>
         <h3>1. 초대 수락하기</h3><p class="when">처음 한 번</p>
         <ul><li>보내 드리는 링크 누르고 ‘수락’</li><li>메뉴판·가게 외관 사진 2장 보내기</li><li>“우리 가게 자랑 3가지” 답하기</li></ul>
-        <p class="we"><b>저희가</b>플레이스·당근 프로필 정리, 가게 말투 정하기</p>
       </div>
       <div class="card step">
         <div class="step-top"><span class="step-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="time">한 번에 1분</span></div>
         <h3>2. 찍어서 보내기</h3><p class="when">일주일에 한두 번</p>
         <ul><li>월요일에 받은 ‘찍을 것’ 목록대로</li><li>예: 불판 위 고기, 굽는 장면 3초</li><li>“내일 휴무” 한 줄도 OK</li></ul>
-        <p class="we"><b>저희가</b>사진 보정, 글 작성, 숏폼 편집(자막·음악)</p>
       </div>
       <div class="card step">
         <div class="step-top"><span class="step-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></span><span class="time">초안이 오면 10초</span></div>
-        <h3>3. ‘좋아요’ 누르기</h3><p class="when">카톡 알림이 오면</p>
-        <ul><li>괜찮으면 ‘좋아요’</li><li>아니면 ‘고쳐 주세요’ + “가격 틀렸어요” 같은 한 줄</li></ul>
-        <p class="we"><b>저희가</b>플레이스·당근·인스타그램·배달앱 게시, 월말 리포트</p>
+        <h3>3. 답변 보내기</h3><p class="when">카톡 알림이 오면</p>
+        <ul><li>괜찮으면 ‘좋아요’, ‘진행해 줘’ 보내기</li><li>아니면 ‘고쳐 주세요’ + “가격 틀렸어요” 같은 한 줄</li></ul>
       </div>
     </div>
-    <p class="steps-sum">사장님이 하실 일은 <b>찍기 · 보내기 · 누르기</b> 세 가지. 나머지는 전부 숯불이가 해요.</p>
+    <p class="steps-sum">사장님이 하실 일은 <b>찍기 · 보내기 · 답하기</b> 세 가지. 나머지는 전부 숯불이가 해요.</p>
   </div>
 </section>
 
@@ -979,7 +1075,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <video class="ad-mob" data-src="/sootbul-v15/assets/ad-mobile.mp4" poster="/sootbul-v15/assets/ad-mobile.jpg" muted loop playsinline preload="none" width="1080" height="1920" aria-label="사장님이 카톡을 열고, 상차림 사진과 굽는 영상을 찍어 보내면, 숯불이가 네이버 플레이스와 당근에 소식을 올리는 7초 영상"></video>
       <figcaption>카톡 열기 → 찍어서 보내기 → 당근·네이버에 소식 업로드</figcaption>
     </figure>
-    <div class="advid-cta"><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button></div>
+    <div class="advid-cta"><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a></div>
   </div>
 </section>
 
@@ -993,7 +1089,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <div class="pstep"><span class="pdot">4</span><div class="card pcard"><div class="when">4개월 차부터</div><s style="visibility:hidden">-</s><div class="price num">150,000원<small>/월</small></div><p class="note">VAT 별도 · 계속할지 먼저 여쭤봐요</p></div></div>
     </div>
     <div class="perks"><span>가입비 0원</span><span>선불 없음</span><span>위약금 없음</span><span>그만두셔도 정리한 채널은 그대로</span></div>
-    <div class="plan-cta"><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button></div>
+    <div class="plan-cta"><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a></div>
   </div>
 </section>
 
@@ -1003,10 +1099,10 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     <h2 style="text-align:center">자주 묻는 질문</h2>
     <div class="faq">
       <details name="faq" open><summary>무료 체험이 끝나면 자동 결제되나요?</summary><p>아니요. 체험이 끝나기 전에 리포트와 함께 카카오톡 채널로 계속할지 먼저 여쭤봐요.</p></details>
-      <details name="faq"><summary>계정 비밀번호를 알려줘야 하나요?</summary><p>아니요. 매니저 권한 초대만 수락하시면 돼요. 권한을 나눌 수 없는 곳은 완성본을 보내 드려요.</p></details>
-      <details name="faq" id="faq-rank"><summary>상위 노출을 보장하나요?</summary><p>보장하지 않아요. 순위 조작 없이 꾸준한 관리로 보이게 만들고, 결과는 매달 숫자로 보여 드려요.</p></details>
-      <details name="faq"><summary>그만두면 올린 글은 어떻게 되나요?</summary><p>그대로 남아요. 계정은 모두 사장님 명의이고, 정리한 플레이스·당근 프로필과 올린 글도 그만두셔도 그대로 남아요.</p></details>
-      <details name="faq"><summary>체험단 업체와 같이 써도 되나요?</summary><p>네. 체험단은 외부 후기, 저희는 우리 가게 채널이라 겹치지 않아요.</p></details>
+      <details name="faq"><summary>네이버·당근 계정 비밀번호를 공유해야 하나요?</summary><p>아니요. 네이버 스마트플레이스와 당근 비즈프로필에서 보내 드리는 매니저(관리자) 초대만 수락하시면 돼요. 권한을 나눌 수 없는 곳은 완성본을 보내 드려요.</p></details>
+      <details name="faq" id="faq-rank"><summary>네이버 검색 상위 노출을 보장하나요?</summary><p>보장하지 않아요. 네이버 검색 순위는 네이버가 정하기 때문에, 순위 조작 없이 꾸준한 관리로 보이게 만들고, 결과는 매달 숫자로 보여 드려요.</p></details>
+      <details name="faq"><summary>구독을 중지하게 되면 그동안의 게시글은 어떻게 되나요?</summary><p>그대로 남아요. 계정은 모두 사장님 명의이고, 정리한 플레이스·당근 프로필과 올린 글도 구독을 중지하셔도 그대로 남아요.</p></details>
+      <details name="faq"><summary>리뷰 체험단(예: 강남맛집, 레뷰 등) 업체와 같이 써도 되나요?</summary><p>네. 체험단은 외부 후기, 저희는 우리 가게 채널이라 겹치지 않아요.</p></details>
     </div>
   </div>
 </section>
@@ -1017,10 +1113,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     <span class="eyebrow" style="color:#FF9B6B">첫 달 무료 · 위약금 없음</span>
     <h2>이번 달 홍보,<br>숯불이에게 맡겨 보세요.</h2>
     <div class="btns">
-      <button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button>
-      <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 바로 상담하기</a>
+      <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a>
     </div>
-    <p class="small">전화 영업은 하지 않습니다.</p>
+    <p class="small" style="margin-top:12px">상담 후 맞으면 첫 달은 무료로 시작해요.</p>
   </div>
 </section>
 
@@ -1048,7 +1143,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <a class="ft-tel num" href="tel:010-5392-9486">010-5392-9486</a>
       <a class="ft-cs-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카카오톡 채널 ‘숯불이’</a>
       <p class="ft-note">카카오톡으로 남겨 주셔도 확인 후 답해 드려요. 먼저 전화로 영업하지는 않아요.</p>
-      <div class="ft-q"><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 문의</a><button type="button" data-act="openTrial">무료 체험 신청</button><a href="#faq">자주 묻는 질문</a></div>
+      <div class="ft-q"><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 문의</a><a href="#faq">자주 묻는 질문</a></div>
     </div>
   </div>
   <div class="ft-wrap ft-copy">© 2026 숯불이. All rights reserved.</div>
@@ -1063,7 +1158,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>질문</a>
   <hr>
   <a class="q-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
-  <button type="button" class="q-or" data-act="openTrial"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>무료 체험</button>
   <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>맨 위로</a>
 </nav>
 
@@ -1075,7 +1169,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   <a href="#service"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>서비스</a>
   <a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg>요금</a>
   <a class="m-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
-  <button type="button" class="m-or" data-act="openTrial"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>무료 체험</button>
 </nav>
 
 <!-- 신청 팝업 -->
@@ -1205,7 +1298,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   if (fit) fit.addEventListener('change', function () {
     var n = fit.querySelectorAll('input:checked').length;
     document.getElementById('fitOk').hidden = n < 2;
-    document.getElementById('fitHint').textContent = n === 0 ? '해당되는 걸 눌러 보세요' : n === 1 ? '1개 해당돼요. 하나만 더 있으면 딱 맞아요.' : n + '개 해당돼요.';
+    document.getElementById('fitBar').style.width = (n / 4 * 100) + '%';
+    document.getElementById('fitHint').textContent = n === 0 ? '해당되는 걸 눌러 보세요 · 2개 이상이면 딱 맞아요' : n === 1 ? '1개 해당돼요. 하나만 더 있으면 딱 맞아요.' : n + '개 해당돼요.';
   });
 
   /* 버튼 */
@@ -1314,6 +1408,17 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     if (mq.addEventListener) mq.addEventListener('change', sync);
     if (still.matches) vids.forEach(function (v) { v.setAttribute('controls', ''); });
   })();
+
+  /* 릴스 목업: 보일 때만 영상 재생 */
+  (function () {
+    var vs = [].slice.call(document.querySelectorAll('.ig video'));
+    if (!vs.length || !('IntersectionObserver' in window)) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var io3 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting && !still) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }, { threshold: 0.3 });
+    vs.forEach(function (v) { io3.observe(v); });
+  })();
   /* 카톡 화면 다시 보기 */
   document.querySelectorAll('.chatfx').forEach(function (box) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'replay'; b.textContent = '대화 다시 보기';
@@ -1373,7 +1478,12 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   var iv = document.getElementById('ivVid'), ivSub = document.getElementById('ivSub'), ivSnd = document.getElementById('ivSnd');
   if (iv) {
     var p0 = iv.play(); if (p0 && p0.catch) p0.catch(function () {});
-    iv.addEventListener('timeupdate', function () { ivSub.classList.toggle('on', iv.currentTime > 0.6); });
+    var ivFade = document.getElementById('ivFade');
+    var lit = function () { if (ivFade) ivFade.classList.add('lit'); };
+    if (iv.readyState >= 3 && !iv.paused) lit();
+    iv.addEventListener('playing', lit, { once: true });
+    setTimeout(lit, 2500); /* 자동 재생이 막혀도 2.5초 뒤에는 화면을 보여 줌 */
+    iv.addEventListener('timeupdate', function () { ivSub.classList.toggle('on', iv.currentTime > 1.6); });
     if (reduce) ivSub.classList.add('on');
     ivSnd.addEventListener('click', function () {
       var on = iv.muted; iv.muted = !on;
