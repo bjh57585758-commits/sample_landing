@@ -210,6 +210,10 @@ p{margin:0}
 .hbar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .next{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--orT);font-size:15px}
 
+.rep-wrap:has(.rep2){grid-template-columns:1fr;gap:20px}
+.rep2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rep2 img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow);background:#F3EEE7}
+@media (max-width:600px){.rep2{grid-template-columns:1fr}.rep2 .k-img{display:none}.rep2 img{border-radius:18px}}
 /* 9. 작업물 카드 */
 .works-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .wnav{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -856,23 +860,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
         <h3>월말 리포트는 카톡 이미지 한 장으로</h3>
         <p>긴 보고서 없이, 이번 달 한 일과 손님 반응을 한 장에 담아 카톡으로 보내 드려요.</p>
       </div>
-      <div class="rep" role="group" aria-label="예시 리포트">
-        <div class="rep-top"><div><b>숯불이네 고깃집 · 11월 리포트</b><div class="small">2026.11.01 ~ 11.30</div></div><span class="badge-ex">예시 리포트</span></div>
-        <div class="kpi">
-          <div><span>플레이스 조회수</span><b class="num"><span data-count="2480">2,480</span>회</b><br><em>▲<span data-count="18">18</span>% 지난달보다</em></div>
-          <div><span>전화·길찾기</span><b class="num"><span data-count="146">146</span>건</b><br><em>▲<span data-count="12">12</span>% 지난달보다</em></div>
-          <div><span>올린 글·영상</span><b class="num"><span data-count="12">12</span>건</b><br><span>소식 8 · 숏폼 4</span></div>
-          <div><span>새 리뷰 / 답글</span><b class="num"><span data-count="23">23</span> / <span data-count="23">23</span>건</b><br><em>답글 <span data-count="100">100</span>%</em></div>
-        </div>
-        <div class="hbars bars">
-          <div class="small" style="margin-bottom:2px">주차별 조회수 · 막대를 누르면 그 주에 한 일이 보여요</div>
-          <button type="button" class="hbar" data-week="0" data-days="11.01 ~ 11.07" data-did="소식 2 · 숏폼 1 · 답글 5" aria-pressed="false"><span>1주</span><span class="tr"><i style="--w:60%"></i></span><span data-count="480">480</span></button>
-          <button type="button" class="hbar" data-week="1" data-days="11.08 ~ 11.14" data-did="소식 2 · 숏폼 1 · 답글 7" aria-pressed="false"><span>2주</span><span class="tr"><i style="--w:70%"></i></span><span data-count="560">560</span></button>
-          <button type="button" class="hbar" data-week="2" data-days="11.15 ~ 11.21" data-did="소식 2 · 숏폼 1 · 답글 5" aria-pressed="false"><span>3주</span><span class="tr"><i style="--w:80%"></i></span><span data-count="640">640</span></button>
-          <button type="button" class="hbar last" data-week="3" data-days="11.22 ~ 11.30" data-did="소식 2 · 숏폼 1 · 답글 6" aria-pressed="true"><span>4주</span><span class="tr"><i style="--w:100%"></i></span><span data-count="800">800</span></button>
-          <p class="weekdid" id="weekDid" aria-live="polite"><b>4주 (11.22 ~ 11.30)</b> 소식 2 · 숏폼 1 · 답글 6 완료</p>
-        </div>
-        <p class="next"><b>다음 달 제안</b> · 연말 단체 예약 소식을 2주 앞당겨 올려요.</p>
+      <div class="rep2">
+        <img class="r-img" src="/sootbul-v15/assets/report-sample.jpg" width="1080" height="1350" loading="lazy" alt="예시 리포트: 숯불이네 고깃집 11월. 네이버 플레이스 조회 2,480회(지난달보다 18% 증가), 전화·길찾기 146건, 올린 글·영상 12건, 리뷰 답글 23건 중 23건, 주차별 조회수 480·560·640·800회, 12월 제안: 연말 단체 예약 소식을 2주 앞당겨 올려요.">
+        <img class="k-img" src="/sootbul-v15/assets/report-kakao.jpg" width="1080" height="1350" loading="lazy" alt="숯불이 카카오톡 채널로 리포트 이미지가 도착하고 사장님이 답장하는 화면">
       </div>
     </div>
   </div>
@@ -1006,7 +996,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <details name="faq" open><summary>무료 체험이 끝나면 자동 결제되나요?</summary><p>아니요. 체험이 끝나기 전에 리포트와 함께 카카오톡 채널로 계속할지 먼저 여쭤봐요.</p></details>
       <details name="faq"><summary>네이버·당근 계정 비밀번호를 공유해야 하나요?</summary><p>아니요. 네이버 스마트플레이스와 당근 비즈프로필에서 보내 드리는 매니저(관리자) 초대만 수락하시면 돼요. 권한을 나눌 수 없는 곳은 완성본을 보내 드려요.</p></details>
       <details name="faq" id="faq-rank"><summary>네이버 검색 상위 노출을 보장하나요?</summary><p>보장하지 않아요. 네이버 검색 순위는 네이버가 정하기 때문에, 순위 조작 없이 꾸준한 관리로 보이게 만들고, 결과는 매달 숫자로 보여 드려요.</p></details>
-      <details name="faq"><summary>그만두면 올린 글은 어떻게 되나요?</summary><p>그대로 남아요. 계정은 모두 사장님 명의이고, 정리한 플레이스·당근 프로필과 올린 글도 그만두셔도 그대로 남아요.</p></details>
+      <details name="faq"><summary>구독을 중지하게 되면 그동안의 게시글은 어떻게 되나요?</summary><p>그대로 남아요. 계정은 모두 사장님 명의이고, 정리한 플레이스·당근 프로필과 올린 글도 구독을 중지하셔도 그대로 남아요.</p></details>
       <details name="faq"><summary>체험단 업체와 같이 써도 되나요?</summary><p>네. 체험단은 외부 후기, 저희는 우리 가게 채널이라 겹치지 않아요.</p></details>
     </div>
   </div>
