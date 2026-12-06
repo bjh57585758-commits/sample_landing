@@ -348,7 +348,7 @@ p{margin:0}
 @media (max-width:600px){
   body{padding-bottom:72px}
   .kfloat{display:none}
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.2fr 1.3fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(42,37,34,.08)}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(42,37,34,.08)}
   .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:12px;border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.2;color:var(--ink);text-decoration:none;cursor:pointer}
   .mbar svg{width:22px;height:22px;stroke:#8A817A}
   .mbar .m-kk{background:var(--kk);color:var(--kkInk)}
@@ -577,6 +577,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
 .nav a.on{color:var(--ink)}
 .nav a::after{height:2px;background:var(--ink)}
 .hdr-cta{background:var(--ink)}
+.hdr-cta.btn-kk{background:var(--kk);color:var(--kkInk)}
 /* 첫 화면 */
 .hero4{position:relative;padding:clamp(40px,6vw,88px) 0 clamp(56px,7vw,104px);overflow:hidden}
 
@@ -669,7 +670,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <img class="brand-mark" src="/sootbul-v15/assets/logo-mark.png" width="36" height="36" alt="">
       <span class="brand-name"><b>숯불이</b><span>김해 고깃집 온라인 홍보 매니저</span></span>
     </a>
-    <button type="button" class="btn btn-or hdr-cta" data-act="openTrial" accesskey="0" title="한 달 무료 체험 신청 (단축키 Alt+0)">한 달 무료 체험</button>
+    <a accesskey="0" title="카카오톡으로 상담하기 (단축키 Alt+0)" class="btn btn-kk hdr-cta" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
   </div>
   <nav class="nav" aria-label="페이지 메뉴">
     <a href="#service" accesskey="1" title="서비스 (단축키 Alt+1)">서비스</a>
@@ -705,8 +706,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <h1>홍보는 맡기고,<br>장사에만 집중하세요.</h1>
       <p class="h4-sub">사진 한 장만 보내 주세요. 네이버 플레이스·당근 소식과 리뷰 답글까지 숯불이가 대신 올려요.</p>
       <div class="h4-btns">
-        <button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 시작하기</button>
-        <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 물어보기</a>
+        <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a>
       </div>
       <dl class="h4-stats">
         <div><dt>소식 글</dt><dd><span data-count="8">8</span>건<small>/월</small></dd></div>
@@ -782,7 +782,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
           <label class="check"><input type="checkbox"><span class="bx"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>체험단·영업 전화에 돈만 나간 적 있어요</label>
         </div>
         <p class="fit-hint" id="fitHint" aria-live="polite">해당되는 걸 눌러 보세요</p>
-        <div class="fit-ok" id="fitOk" hidden><b>딱 맞아요. 한 달 무료로 맡겨 보세요.</b><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료 체험 신청</button></div>
+        <div class="fit-ok" id="fitOk" hidden><b>딱 맞아요. 카톡으로 상담하고 한 달 무료로 맡겨 보세요.</b><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하기</a></div>
       </div>
       <div class="card">
         <h3>이런 경우엔 안 맞을 수 있어요</h3>
@@ -970,7 +970,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <video class="ad-mob" data-src="/sootbul-v15/assets/ad-mobile.mp4" poster="/sootbul-v15/assets/ad-mobile.jpg" muted loop playsinline preload="none" width="1080" height="1920" aria-label="사장님이 카톡을 열고, 상차림 사진과 굽는 영상을 찍어 보내면, 숯불이가 네이버 플레이스와 당근에 소식을 올리는 7초 영상"></video>
       <figcaption>카톡 열기 → 찍어서 보내기 → 당근·네이버에 소식 업로드</figcaption>
     </figure>
-    <div class="advid-cta"><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button></div>
+    <div class="advid-cta"><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a></div>
   </div>
 </section>
 
@@ -984,7 +984,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <div class="pstep"><span class="pdot">4</span><div class="card pcard"><div class="when">4개월 차부터</div><s style="visibility:hidden">-</s><div class="price num">150,000원<small>/월</small></div><p class="note">VAT 별도 · 계속할지 먼저 여쭤봐요</p></div></div>
     </div>
     <div class="perks"><span>가입비 0원</span><span>선불 없음</span><span>위약금 없음</span><span>그만두셔도 정리한 채널은 그대로</span></div>
-    <div class="plan-cta"><button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button></div>
+    <div class="plan-cta"><a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a></div>
   </div>
 </section>
 
@@ -1008,9 +1008,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     <span class="eyebrow" style="color:#FF9B6B">첫 달 무료 · 위약금 없음</span>
     <h2>이번 달 홍보,<br>숯불이에게 맡겨 보세요.</h2>
     <div class="btns">
-      <button type="button" class="btn btn-or" data-act="openTrial">한 달 무료로 맡겨 보기</button>
-      <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 바로 상담하기</a>
+      <a class="btn btn-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡으로 상담하고 한 달 무료 시작</a>
     </div>
+    <p class="small" style="margin-top:12px">상담 후 맞으면 첫 달은 무료로 시작해요.</p>
   </div>
 </section>
 
@@ -1038,7 +1038,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
       <a class="ft-tel num" href="tel:010-5392-9486">010-5392-9486</a>
       <a class="ft-cs-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카카오톡 채널 ‘숯불이’</a>
       <p class="ft-note">카카오톡으로 남겨 주셔도 확인 후 답해 드려요. 먼저 전화로 영업하지는 않아요.</p>
-      <div class="ft-q"><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 문의</a><button type="button" data-act="openTrial">무료 체험 신청</button><a href="#faq">자주 묻는 질문</a></div>
+      <div class="ft-q"><a href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카카오톡 문의</a><a href="#faq">자주 묻는 질문</a></div>
     </div>
   </div>
   <div class="ft-wrap ft-copy">© 2026 숯불이. All rights reserved.</div>
@@ -1053,7 +1053,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>질문</a>
   <hr>
   <a class="q-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
-  <button type="button" class="q-or" data-act="openTrial"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>무료 체험</button>
   <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>맨 위로</a>
 </nav>
 
@@ -1065,7 +1064,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
   <a href="#service"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>서비스</a>
   <a href="#price"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg>요금</a>
   <a class="m-kk" href="https://pf.kakao.com/_SxoxieX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.2-9-7.2z" fill="#3C1E1E"/></svg>카톡 상담</a>
-  <button type="button" class="m-or" data-act="openTrial"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>무료 체험</button>
 </nav>
 
 <!-- 신청 팝업 -->
