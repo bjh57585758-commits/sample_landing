@@ -327,6 +327,10 @@ p{margin:0}
 .case .card{padding:28px}
 .case-store{overflow:hidden;padding:0!important;display:flex;flex-direction:column}
 .case-store img{width:100%;flex:1 1 auto;min-height:220px;height:220px;object-fit:cover}
+.cs-media{position:relative;flex:1 1 auto;min-height:420px;background:#1a1410}
+.cs-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cs-snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.55);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+@media (max-width:760px){.cs-media{min-height:0;aspect-ratio:9/14}}
 .case-store figcaption{padding:16px 22px;font-size:14.5px;color:var(--sub)}
 .big19{font-size:clamp(48px,6vw,64px);line-height:1;color:var(--ink)}
 .cbars{margin-top:22px;display:flex;flex-direction:column;gap:14px}
@@ -806,7 +810,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     </div>
     <div class="h4-media">
       <div class="h4-video">
-        <video id="heroVid" src="/sootbul-v14/assets/grill-loop.mp4" poster="/sootbul-v14/assets/grill-loop.jpg" muted playsinline loop preload="auto" aria-label="한우소달구지 숯불 석쇠 위에서 고기를 굽는 장면"></video>
+        <video id="heroVid" src="/sootbul-v14/assets/hero-galbi.mp4" poster="/sootbul-v14/assets/hero-galbi.jpg" muted playsinline loop preload="auto" aria-label="숯불 석쇠 위에서 양념갈비를 집게로 들어 올리는 장면"></video>
       </div>
       <div class="h4-float f1" aria-hidden="true"><span class="ok">✓</span><div><b>플레이스 소식 게시 완료</b><small>방금 전 · 예시</small></div></div>
       <div class="h4-float f2" aria-hidden="true"><span class="st">★</span><div><b>새 리뷰 3건에 답글</b><small>오늘 · 예시</small></div></div>
@@ -1025,8 +1029,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     <h2>같은 방식으로 직접 운영한 숯불 고깃집,<br>9월 하루 평균 매출이 1.9배가 됐어요</h2>
     <div class="case rv-group">
       <figure class="card case-store" style="margin:0">
-        <img src="/sootbul/assets/grill.jpg" alt="한우소달구지 숯불 석쇠 위에서 고기를 굽는 모습" loading="lazy">
-        <figcaption>밀양 표충사 근처, 주말 단체 손님이 많은 숯불 고깃집이에요. 사진은 매장 숏폼 영상의 한 장면이에요.</figcaption>
+        <div class="cs-media">
+          <video id="csVid" src="/sootbul-v14/assets/store-case.mp4" poster="/sootbul-v14/assets/store-case.jpg" muted playsinline autoplay loop preload="metadata" aria-label="한우소달구지 매장 숏폼 영상"></video>
+          <button type="button" class="cs-snd" id="csSnd" aria-pressed="false">소리 켜기</button>
+        </div>
+        <figcaption>밀양 표충사 근처, 주말 단체 손님이 많은 숯불 고깃집이에요. 영상은 실제로 올린 매장 숏폼이에요.</figcaption>
       </figure>
       <div class="card">
         <div class="big19 num"><span data-count="1.9" data-from="1" data-dec="1">1.9</span>배</div>
@@ -1509,6 +1516,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.2}
     }, 2400);
   }
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('csVid'),b=document.getElementById('csSnd');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)v.play();b.setAttribute('aria-pressed',v.muted?'false':'true');b.textContent=v.muted?'소리 켜기':'소리 끄기';});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.2}).observe(v);}})();
 </script>
 </body>
 </html>
